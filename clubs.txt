@@ -1,0 +1,137 @@
+# คลับและชุมชน (มาจากไฟล์ App project 2027 ชีต Community Database)
+#
+# หนึ่งบรรทัดต่อหนึ่งคลับ คั่นด้วยขีดตั้ง | ช่องไหนไม่มีให้เว้นว่าง
+#
+# รูปแบบ    ชื่อ | หมวด | กิจกรรม | เว็บไซต์ | Instagram | Facebook | ลิงก์อ้างอิง
+#
+# บรรทัดที่ขึ้นต้นด้วย # เว็บจะไม่อ่าน
+
+Aura Wellness Club | Wellness & Lifestyle | Wellness Festival, Puppy Yoga, Social Sports |  |  |  | https://thailandfestival.org/en/events/719a13fd-e5e1-4fae-b63d-93d0ccb8eede
+Be Fit Club | Wellness & Lifestyle | HIIT, Pilates, Sculpt, Mindset |  | https://www.instagram.com/befitclubth/ |  |
+FullHouse Wellness Club | Wellness & Lifestyle | Pilates, Sound Healing, Lifestyle |  |  |  | https://wellmedbangkok.com/events/fullhouse-wellness-club/
+Gatherground | Wellness & Lifestyle | Pilates, Yoga, City Run, Sports, Workshop |  | https://www.instagram.com/gatherground.th/ |  |
+Good Energy Club | Wellness & Lifestyle | Lifestyle, Wellness Collaboration |  |  |  | https://linktr.ee/goodenergy___club
+Iwelty Wellness Club | Wellness & Lifestyle | Yoga, Fitness, Nutrition, Lifestyle | https://iwelty.com/ | https://www.instagram.com/iwelty.club/ |  |
+Longevity BKK | Wellness & Lifestyle | Longevity, Running, Nutrition, Recovery | https://www.longevitybkk.com/ |  |  |
+ORI Club | Wellness & Lifestyle | Mindful Movement, Wellness, Recovery | https://www.oristaytrue.com/pages/community |  |  |
+SeeU Wellness Club | Wellness & Lifestyle | Running, Yoga, Pilates, Ice Bath | https://seeuapp.io/en/club |  |  |
+417 Run Club | Running & Walking | Social Run |  | https://www.instagram.com/417runclub/ |  |
+6AM Run Club BKK | Running & Walking | Morning Run |  | https://www.instagram.com/6am.bkk/ |  |
+adidas Runners Bangkok | Running & Walking | Running, Strength Training |  | https://www.instagram.com/runnersbangkok/ |  |
+Adjust Run Club | Running & Walking | Social Run |  | https://www.instagram.com/adjustrunclub/ |  |
+Anti Run Club Bangkok | Running & Walking | Social Run, Beginner Run |  | https://www.instagram.com/antirunclub.bkk/ |  |
+Bangkok Youth Run Club | Running & Walking | Running, Social Gathering |  | https://www.instagram.com/bangkokyouth/ |  |
+Basic Run Club | Running & Walking | Running, Training |  |  |  | https://www.runclubbangkok.com/en/clubs/basic-run-club
+Brew Run Club | Running & Walking | Running, Social Lifestyle |  | https://www.instagram.com/brewrunclub_/ |  |
+Club Tempo BKK | Running & Walking | Running, Music, Wellness |  | https://www.instagram.com/clubtempo_bkk/ |  |
+CNX-BKK Brotherhood | Running & Walking | City Run, Lifestyle |  |  |  | https://www.runclubbangkok.com/en/clubs/cnx-bkk-brotherhood
+Cruise Control Run Club | Running & Walking | City Run, Streetwear Lifestyle |  | https://www.instagram.com/cruisecontrolrunclub/ |  |
+Daddee Run Club | Running & Walking | Morning Run |  |  |  | https://www.runclubbangkok.com/en/clubs/daddeerunclub
+Founders Run Club Bangkok | Running & Walking | Run, Business Networking |  |  |  | https://www.runclubbangkok.com/en/clubs/founders-run-club-bangkok
+Friends Found Run Club | Running & Walking | Social Run, Beginner Run |  | https://www.instagram.com/friendsfound/ |  |
+Gluteus Max Bread | Running & Walking | Running, Coffee |  |  |  | https://www.runclubbangkok.com/en/clubs/gluteus-max-bread
+Kimchi Pakchi Running Club | Running & Walking | Korean–Thai Social Run |  |  |  | https://www.runclubbangkok.com/en/clubs/kimchi-pakchi-running-club
+lululemon Run Club Bangkok | Running & Walking | Brand Community Run |  |  |  | https://www.runclubbangkok.com/en/clubs/lululemon-run-club-bangkok
+Lumpini Running Club | Running & Walking | Park Run |  |  |  | https://www.runclubbangkok.com/en/clubs/lumpini-running-club
+Meep Meep Run Club | Running & Walking | Social Run, Coffee Gathering |  | https://www.instagram.com/meepmeeprunclub/ |  |
+Mellow Sundae Social | Running & Walking | Lifestyle Run |  |  |  | https://www.runclubbangkok.com/en/clubs/mellow-sundae
+Milesup Run Club | Running & Walking | Night Run, City Run |  |  |  | https://www.runclubbangkok.com/en/clubs/milesup-run-club
+MONO Run Club | Running & Walking | Social Run, Easy Run |  |  |  | https://www.runclubbangkok.com/en/clubs/mono-run-club
+Monster Run BKK | Running & Walking | City Run, Brand Event |  |  |  | https://www.runclubbangkok.com/en/clubs/monster-run-bkk
+Mori Run Club BKK | Running & Walking | Running, Brand Collaboration |  |  |  | https://www.runclubbangkok.com/en/clubs/mori-run-club-bkk
+NEVERRUN | Running & Walking | City Run, Themed Events |  | https://www.instagram.com/never_run/ |  |
+Octane Run Club | Running & Walking | Running Community | https://octanerunclub.com/ |  |  |
+Rolling Run Club | Running & Walking | Running, Music, Lifestyle |  |  |  | https://www.runclubbangkok.com/en/clubs/rolling-run-club
+Run Club Thammasat Rangsit | Running & Walking | Social Run |  |  |  | https://www.runclubbangkok.com/en/clubs/run-club-thammasat-rangsit
+Run Now Fab Later Crew | Running & Walking | Running, Fashion, Trail Run |  | https://www.instagram.com/runnowfablater/ |  |
+Run Ruan Ruan | Running & Walking | Social Run |  |  |  | https://www.runclubbangkok.com/en/clubs/run-ruan-ruan
+Sabai Run Club | Running & Walking | Social Run, City Run | https://www.sabairunclub.com/ | https://www.instagram.com/sabairunclub.bkk/ |  |
+SarDine Run Club | Running & Walking | City Run, Café Collaboration |  | https://www.instagram.com/sardinerunclub/ |  |
+Seuxphen Running Team | Running & Walking | Running, Training |  |  |  | https://www.runclubbangkok.com/en/clubs/seuxphen-running-team
+SLOWROADZ Active Club | Running & Walking | Social Run, Music |  | https://www.instagram.com/slowroadz/ |  |
+Soi420 Running Club | Running & Walking | Social Run, Recovery |  |  |  | https://www.runclubbangkok.com/en/clubs/soi420-bkk
+Theory of Momentum | Running & Walking | Beginner Run |  |  |  | https://www.runclubbangkok.com/en/clubs/theory-of-momentum
+theWHOLESOME Run Club | Running & Walking | Run, Jog, Walk |  |  |  | https://www.thecommonsbkk.com/whats-on
+Ugly Running Training Club | Running & Walking | Running, Fashion, Lifestyle |  | https://www.instagram.com/ugly_running_training_club/ |  |
+Wang Run Club | Running & Walking | Recreational Run |  |  |  | https://www.runclubbangkok.com/en/clubs/wang-run-club
+Adherence Studio | Pilates & Barre | Pilates, Recovery, Music, Social |  |  |  | https://luma.com/rhvy4ag8
+B Flow Pilates | Pilates & Barre | Pilates, Mindful Movement | https://www.bflowpilates.com/en | https://www.instagram.com/bflow.pilates/ |  |
+DRIP Pilates & Wellness Club | Pilates & Barre | Pilates, Wellness |  | https://www.instagram.com/drip.pilatesclub/ |  |
+Flew and Flow BKK | Pilates & Barre | Pilates |  |  |  | https://page.line.me/358igxcm
+FORMALAB by Bebe | Pilates & Barre | Pilates, Barre, Fitness | https://www.formalabbangkok.com/ | https://www.instagram.com/formalab_th/ |  |
+Limber Studio | Pilates & Barre | Mobility, Pilates, Calisthenics |  | https://www.instagram.com/limberstudio/ |  |
+Pilates Thailand Community | Pilates & Barre | Pilates, Festival, Workshop |  | https://www.instagram.com/pilatesthailand/ |  |
+Solari Studio | Pilates & Barre | Pilates, Wellness |  |  |  | https://linktr.ee/solaristudio
+Stretch Studio | Pilates & Barre | Pilates, Yoga |  |  |  | https://linktr.ee/stretchstudio.pilates
+The Pilates Club BKK | Pilates & Barre | Pilates |  | https://www.instagram.com/thepilatesclub.bkk/ |  |
+YPS – Your Pilates Sister | Pilates & Barre | Outdoor Mat Pilates, Women's Wellness |  | https://www.instagram.com/ypspilatesclub.bkk/ |  |
+Bangkok Shambhala Meditation Group | Yoga & Mindfulness | Meditation, Mindfulness | https://bangkok.shambhala.info/ |  |  |
+BLISS & BEAT | Yoga & Mindfulness | Sound Bath, Music, Emotional Wellness |  |  |  | https://luma.com/discover/bangkok/wellness
+Blissme Yoga Club | Yoga & Mindfulness | Outdoor Yoga, Mindfulness | https://www.blissmeyogaclub.com/ | https://www.instagram.com/blissmeyogaclub/ |  |
+Brew Yoga Thailand | Yoga & Mindfulness | Yoga Event, Lifestyle, Wellness Party |  | https://www.instagram.com/brewyoga_thailand/ | https://www.facebook.com/brewyogaTH/ |
+Friends Who Meditate (a little bit) | Yoga & Mindfulness | Walking Meditation, Mindfulness |  |  |  | https://www.meetup.com/th-th/friends-who-meditate-a-little-bit/
+House of OM Bangkok | Yoga & Mindfulness | Yoga, Meditation, Sound Healing | https://houseofom.com/bangkok/ | https://www.instagram.com/houseofom.bangkok/ |  |
+Isora Wellness | Yoga & Mindfulness | Yoga, Pilates, Sound Healing | https://www.isorawellness.com/ | https://www.instagram.com/isorawellness/ |  |
+One Yoga Bangkok | Yoga & Mindfulness | Yoga, Meditation, Wellness Workshop |  | https://www.instagram.com/oneyogabangkok/ |  |
+Pragya Yog School | Yoga & Mindfulness | Yoga, Movement Workshop |  |  |  | https://luma.com/discover/bangkok/wellness
+Soul Healing House | Yoga & Mindfulness | Sound Healing, Nature Wellness | https://soulhealinghouse.com/ |  |  |
+Spandana @ Ari | Yoga & Mindfulness | Meditation, Somatic Movement, Sound Healing |  |  |  | https://www.meetup.com/spandana-ari/
+Suan Mokkh Bangkok | Yoga & Mindfulness | Meditation, Mindful Living | https://main.bia.or.th/ |  |  |
+The Green Room Bangkok | Yoga & Mindfulness | Yoga, Sound Bath, Breathwork | https://thegreenroomyoga.com/ | https://www.instagram.com/thegreenroombangkok/ |  |
+theWHOLESOME Tai Chi Club | Yoga & Mindfulness | Tai Chi, Mindful Movement |  |  |  | https://thecommonsbkk.com/thonglor/whats-on/the-wholesome-tai-chi-club-2026
+Wilder Training Club | Fitness & Training | HIIT, Functional Training, Running | https://www.wilder.co/blogs/events | https://www.instagram.com/wildertrainingclub/ |  |
+Breath Inspired | Recovery & Longevity | Breathwork, Ice Bath, Sauna | https://www.breathinspired.com/ |  |  |
+Decode Wellness | Recovery & Longevity | Recovery, Longevity, Biohacking | https://decodewellness.asia/ | https://www.instagram.com/decodewellness_asia/ |  |
+DIP Onsen | Recovery & Longevity | Ice Bath, Onsen, Social Wellness | https://www.diponsen.com/ |  |  |
+Rechill Urban Wellness | Recovery & Longevity | Ice Bath, Sauna, Recovery | https://www.rechill.co/ |  |  |
+Soak Social Wellness | Recovery & Longevity | Social Wellness, Recovery | https://www.soakthailand.com/ |  |  |
+Solar Life | Recovery & Longevity | Ice Bath, Breathwork, Ecstatic Dance |  |  |  | https://www.meetup.com/solarlife/
+The Ice Bath Club | Recovery & Longevity | Ice Bath, Social Sauna | https://www.theicebathclubs.com/thailand |  |  |
+BicycleBOYS Bangkok | Cycling | City Ride, Coffee Ride |  | https://www.instagram.com/bicycleboys.bangkok/ |  |
+Enjoy the Sun Team | Cycling | Cycling, Fashion, Lifestyle |  | https://www.instagram.com/enjoy.the.sun.team/ |  |
+Lava Cycling Club | Cycling | Bikepacking, Adventure |  | https://www.instagram.com/lavacyclingclub/ |  |
+My Legs Are Gears (MLAG) | Cycling | Night Ride, Urban Cycling |  | https://www.instagram.com/mlagbkk/ |  |
+NTJ TEAM | Cycling | City Ride, Night Ride, Cycling Culture |  | https://www.instagram.com/ntj__team/ |  |
+ROUGH CLUB | Cycling | Social Ride, Café — Salaya |  | https://www.instagram.com/rough.club/ |  |
+SALT STAINS | Cycling | Cycling, Music, Lifestyle — Bang Saen |  | https://www.instagram.com/salt.stains/ |  |
+APL Club | Racket Sports | Pickleball |  |  |  | https://reclub.co/clubs/@apl-club-all-pickleball-lover-club
+Arise Pickleball Club | Racket Sports | Pickleball |  |  |  | https://reclub.co/clubs/@arisepickleball
+Bangkok Padel Community | Racket Sports | Padel | https://www.bangkokpadelcommunity.com/ |  |  |
+Bangkok Padel Socials | Racket Sports | Padel |  | https://www.instagram.com/bangkokpadelsocials/ |  |
+Bel Club 22 | Racket Sports | Social Padel | https://belclub22.com/ |  |  |
+Club 1740 | Racket Sports | Tennis |  |  |  | https://reclub.co/clubs/@1740
+Dink a Lot Club | Racket Sports | Pickleball |  |  |  | https://reclub.co/clubs/@dinkalot
+Pick A Court | Racket Sports | Pickleball |  |  |  | https://discover.reclub.co/thailand/club/pick-a-court
+PVSC Bangkok | Racket Sports | Social Pickleball |  |  |  | https://discover.reclub.co/thailand/club/pvsc-bkk
+Sabai Sabai Pickleball Club | Racket Sports | Pickleball |  | https://www.instagram.com/sabaisabaipickleballclub/ |  |
+Siam Pickleball Social Club | Racket Sports | Pickleball |  |  |  | https://reclub.co/clubs/@spspickleballth
+Sterling Sport & Wellness | Racket Sports | Pickleball, Tennis, Padel |  | https://www.instagram.com/sterling.bkk/ |  |
+TG Pickleball Club and Friends | Racket Sports | Pickleball, Padel |  |  |  | https://discover.reclub.co/thailand/club/tg-pickleball-club-and-friends
+The North Court & Social | Racket Sports | Tennis |  |  |  | https://reclub.co/clubs/@thenorthcourt
+WASABI | Racket Sports | Padel |  |  |  | https://reclub.co/clubs/@wasabi
+ACT Acrobatics | Dance & Movement | Acroyoga, Handstand, Movement Festival | https://actacrobatics.com/ |  |  |
+Bangkok Bachata Gang | Dance & Movement | Bachata, Salsa, Kizomba | https://bangkokbachata.com/ |  |  |
+Bangkok Ecstatic Dance Community | Dance & Movement | Free Movement, Mindful Dance |  |  |  | https://bangkokpeopleclub.com/ecstatic-dance-bangkok
+Bangkok Swing | Dance & Movement | Swing Dance, Social Dance | https://bangkokswing.com/ |  |  |
+Flow Movement Studio | Dance & Movement | Dance, Pilates, Trampoline | https://flowmovement.co.th/ |  |  |
+The Hop Bangkok | Dance & Movement | Swing Dance, Music | https://www.thehopbkk.com/ |  |  |
+Bangkok Bouldering | Outdoor & Adventure | Indoor Climbing |  |  |  | https://www.meetup.com/th-th/bangkok-bouldering/
+Bangkok Explorer's Club | Outdoor & Adventure | Walking, Birdwatching, Hiking |  |  |  | https://www.meetup.com/th-th/bangkok-explorers-club/
+Bangkok Hikers & Trekkers | Outdoor & Adventure | Urban Walk, Hiking |  |  |  | https://bangkokpeopleclub.com/hikers-trekkers-bangkok
+Bangkok Hiking and Outdoor | Outdoor & Adventure | Hiking, Trekking |  |  |  | https://www.meetup.com/bangkok-hiking-meetup/
+Bangkok Outdoor Lovers | Outdoor & Adventure | Hiking, Cycling, Camping |  |  |  | https://www.meetup.com/bangkok-outdoor-lovers-meetup-group/
+blake. girls | Women's Community | Women's Fitness, City Run, Recovery |  |  |  | https://luma.com/mum5r0nt
+femi | Women's Community | Women's Wellness, Mindfulness |  |  |  | https://luma.com/51ezg2a4
+Lucky Girls Club | Women's Community | Women's Lifestyle, Pilates, Social Wellness |  |  |  | https://luma.com/rhvy4ag8
+RE.SET Health & Fitness | Women's Community | Women's Fitness, Running, Wellness |  |  |  | https://www.meetup.com/re-set-health-fitness-bangkok/
+SABAI Wellness Community | Women's Community | Women's Wellness, Pilates, Retreat | https://sabaiwellnessclub.com/ | https://www.instagram.com/sabaiwellnesscommunity/ |  |
+Shenergy Club | Women's Community | Women's Wellness, Movement, Sharing Circle |  |  |  | https://www.gyms1.com/TH/Bangkok/1016953998159058/CTRL-Pilates-and-Body-Control-Studio
+SlowSpice Wellness Club | Women's Community | Women's Wellness, Self-care, Lifestyle |  |  |  | https://linktr.ee/slowspice
+Soluna Circle | Women's Community | Women's Community, Personal Growth |  |  |  | https://www.meetup.com/th-th/soluna-circle/
+Thai'd Together | Women's Community | Women's Social Community |  |  |  | https://www.meetup.com/th-th/thaid-together/
+Bangkok Handstand Festival | Wellness Festivals | Movement Festival | https://actacrobatics.com/bhf2026/ |  |  |
+Dusit Well-Fest | Wellness Festivals | Hotel Wellness Festival | https://www.dusit.com/well-fest/ |  |  |
+Rhythm & Reset | Wellness Festivals | Fitness, Recovery, DJ |  |  |  | https://oazis.app/en/event/rhythm-reset
+Sawasdee Cup | Wellness Festivals | Running, Outdoor Pilates, Ice Bath, Music |  |  |  | https://www.timeout.com/bangkok/things-to-do/run-stretch-take-an-ice-bath-and-rave-at-sawasdee-cups-wildest-wellness-festival
+Sensory of Lanna | Wellness Festivals | Thai Wellness, Cultural Experience |  |  |  | https://www.discoverythailand.com/events-sensory-of-lanna
+The Peninsula Wellness Festival | Wellness Festivals | Luxury Wellness Festival | https://www.peninsula.com/en/bangkok/the-wellness-festival |  |  |
