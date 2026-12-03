@@ -1,0 +1,1572 @@
+# ไปงานไหนดี: เว็บรวมงานวิ่งและ wellness
+# ไฟล์นี้ไฟล์เดียวทำทุกอย่าง: ดึงข้อมูลงาน สร้างหน้าเว็บ แล้วเผยแพร่ขึ้น GitHub Pages
+name: Update events board
+
+on:
+  schedule:
+    - cron: "50 1 * * *"     # ทุกวัน 08:50 น. เวลาไทย เว็บพร้อมตอน 9:00
+    - cron: "50 10 * * *"    # ทุกวัน 17:50 น. เวลาไทย เว็บพร้อมตอน 18:00
+  workflow_dispatch:          # ปุ่ม "Run workflow" สำหรับอัปเดตทันที
+  push:
+    branches: [main]          # แก้ไฟล์รายชื่อแล้วเว็บอัปเดตเอง
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Write the site's files
+        run: |
+          mkdir -p scripts site
+          cat > scripts/build.py <<'EVENTS_BOARD_PY_EOF'
+          #!/usr/bin/env python3
+          """Build the events board.
+
+          Reads the public events feed of iwelty.com, the hand-kept lists in this repo
+          (extra-events.txt, going.txt, clubs.txt) and the archive from earlier runs
+          (data/events.json), then writes the site into _site/.
+
+          Only the Python standard library is used.
+          """
+          import datetime
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import sys
+          import time
+          import urllib.error
+          import urllib.request
+
+          ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+          ARCHIVE = os.path.join(ROOT, "data", "events.json")
+          GOING_FILE = os.path.join(ROOT, "going.txt")
+          EXTRA_FILE = os.path.join(ROOT, "extra-events.txt")
+          CLUBS_FILE = os.path.join(ROOT, "clubs.txt")
+          SITE_SRC = os.path.join(ROOT, "site")
+          OUT = os.path.join(ROOT, "_site")
+
+          BKK = datetime.timezone(datetime.timedelta(hours=7))  # Thailand has no daylight saving
+          REPO = os.environ.get("GITHUB_REPOSITORY", "")
+          BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
+          USER_AGENT = "events-board/1.0 (+https://github.com/%s; friends' events calendar, 2 runs a day)" % (
+              REPO or "events-board"
+          )
+
+          IWELTY_FEED = "https://iwelty.com/api/events"   # robots.txt of iwelty.com allows /api/events
+          IWELTY_LIST = "https://iwelty.com/events"       # public listing page, read only for the price labels
+          KEEP_PAST_DAYS = 180                            # past events nobody joined are dropped after this
+          MAX_BYTES = 5_000_000
+
+          UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+          DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+          RUN_WORDS = re.compile(r"\b(run|runs|running|runner|marathon|trail|jog|jogging)\b", re.I)
+          RUN_THAI = ("วิ่ง", "มาราธอน", "เทรล")
+
+
+          def now():
+              return datetime.datetime.now(BKK)
+
+
+          def log(msg):
+              print(msg, flush=True)
+
+
+          # ---------------------------------------------------------------- fetching
+
+          def http_get(url, accept):
+              """GET a public URL, two retries, as an honestly named client."""
+              last = None
+              for attempt in range(3):
+                  try:
+                      req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": accept})
+                      with urllib.request.urlopen(req, timeout=30) as res:
+                          body = res.read(MAX_BYTES + 1)
+                      if len(body) > MAX_BYTES:
+                          raise ValueError("response is larger than expected")
+                      return body.decode("utf-8", errors="replace")
+                  except (urllib.error.URLError, TimeoutError, ValueError, OSError) as err:
+                      last = err
+                      time.sleep(3 * (attempt + 1))
+              raise RuntimeError("could not read %s: %s" % (url, last))
+
+
+          def clean(value, limit):
+              if not isinstance(value, str):
+                  return ""
+              return re.sub(r"\s+", " ", value).strip()[:limit]
+
+
+          def https_only(value):
+              value = clean(value, 600)
+              return value if value.startswith("https://") else ""
+
+
+          def hhmm(value):
+              m = re.match(r"^(\d{1,2}):(\d{2})", value or "")
+              return "%02d:%s" % (int(m.group(1)), m.group(2)) if m else ""
+
+
+          def kind_of(title, category, link=""):
+              text = "%s %s" % (title, category)
+              if category.strip().lower().startswith("class") or "คลาส" in text:
+                  return "class"
+              if RUN_WORDS.search(text) or any(w in text for w in RUN_THAI) or "thai.run" in link:
+                  return "run"
+              return "wellness"
+
+
+          def iwelty_prices():
+              """Price labels as shown on the public listing page, keyed by event id."""
+              page = http_get(IWELTY_LIST, "text/html")
+              page = re.sub(r"<!--.*?-->", "", page, flags=re.S)
+              cards = [(m.group(1), m.end()) for m in re.finditer(r'href="/events/([0-9a-f-]{36})"', page)]
+              label = re.compile(r">\s*(฿\s*[\d,]+(?:\s*[-–]\s*฿?\s*[\d,]+)?|ฟรี|Free)\s*<")
+              prices = {}
+              for i, (event_id, pos) in enumerate(cards):
+                  end = cards[i + 1][1] if i + 1 < len(cards) else pos + 8000
+                  found = label.search(page[pos:min(end, pos + 8000)])
+                  if found and event_id not in prices:
+                      text = re.sub(r"\s+", "", found.group(1))
+                      prices[event_id] = "ฟรี" if text.lower() in ("ฟรี", "free") else text
+              return prices
+
+
+          def fetch_iwelty():
+              rows, offset, limit = [], 0, 50
+              while True:
+                  page = json.loads(http_get("%s?limit=%d&offset=%d" % (IWELTY_FEED, limit, offset), "application/json"))
+                  batch = page.get("data") if isinstance(page, dict) else None
+                  if not isinstance(batch, list):
+                      raise RuntimeError("iwelty feed has an unexpected shape")
+                  rows += batch
+                  offset += len(batch)
+                  total = page.get("count")
+                  if len(batch) < limit or (isinstance(total, int) and offset >= total) or offset >= 1000:
+                      break
+                  time.sleep(1)
+              if not rows:
+                  raise RuntimeError("iwelty feed came back empty")
+
+              notes = []
+              try:
+                  time.sleep(1)
+                  prices = iwelty_prices()
+              except Exception as err:  # prices are a nice-to-have; the feed is what matters
+                  prices = {}
+                  notes.append("prices could not be read this run")
+                  log("WARN iwelty prices: %s" % err)
+
+              events = []
+              for row in rows:
+                  if not isinstance(row, dict):
+                      continue
+                  event_id = clean(row.get("id"), 40).lower()
+                  date = clean(row.get("date"), 10)
+                  title = clean(row.get("title"), 200)
+                  if not (UUID.match(event_id) and DATE.match(date) and title):
+                      continue
+                  end_date = clean(row.get("end_date"), 10)
+                  category = clean(row.get("category"), 60)
+                  capacity = row.get("capacity") if isinstance(row.get("capacity"), int) else None
+                  spots = row.get("spots_left") if isinstance(row.get("spots_left"), int) else None
+                  reg_start = clean(row.get("registration_start_date"), 10)
+                  reg_end = clean(row.get("registration_end_date"), 10)
+                  events.append({
+                      "id": "iwelty:" + event_id,
+                      "source": "iwelty",
+                      "title": title,
+                      "url": "https://iwelty.com/events/" + event_id,
+                      "date": date,
+                      "end_date": end_date if DATE.match(end_date) else "",
+                      "start_time": hhmm(clean(row.get("start_time"), 8)),
+                      "end_time": hhmm(clean(row.get("end_time"), 8)),
+                      "location": clean(row.get("location"), 200),
+                      "category": category,
+                      "kind": kind_of(title, category),
+                      "description": clean(row.get("description"), 400),
+                      "price": prices.get(event_id, ""),
+                      "capacity": capacity,
+                      "spots_left": spots,
+                      "reg_start": reg_start if DATE.match(reg_start) else "",
+                      "reg_end": reg_end if DATE.match(reg_end) else "",
+                      "image": https_only(row.get("image_url")),
+                  })
+              if not events:
+                  raise RuntimeError("iwelty feed had no usable events")
+              return events, notes
+
+
+          # ------------------------------------------------------- hand-kept lists
+
+          def parse_date(text):
+              """2027-01-18, 18/1/2027 or 18/1/2570 (Buddhist year) -> 2027-01-18."""
+              text = text.strip()
+              m = re.match(r"^(\d{4})-(\d{1,2})-(\d{1,2})$", text)
+              if m:
+                  y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+              else:
+                  m = re.match(r"^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{2,4})$", text)
+                  if not m:
+                      return ""
+                  d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                  if y < 100:
+                      y += 2500 if y >= 43 else 2000
+              if y > 2400:
+                  y -= 543
+              try:
+                  return datetime.date(y, mo, d).isoformat()
+              except ValueError:
+                  return ""
+
+
+          def read_lines(path):
+              if not os.path.exists(path):
+                  return []
+              with open(path, encoding="utf-8-sig") as fh:
+                  return [(n, line.strip()) for n, line in enumerate(fh, 1)]
+
+
+          def read_extra_events(warnings):
+              """Lines of: date | title | place | link   (place and link may be left out)."""
+              events = []
+              for n, line in read_lines(EXTRA_FILE):
+                  if not line or line.startswith("#"):
+                      continue
+                  parts = [p.strip() for p in line.split("|")]
+                  date = parse_date(parts[0]) if parts else ""
+                  title = clean(parts[1], 200) if len(parts) > 1 else ""
+                  if not date or not title:
+                      warnings.append({
+                          "th": "extra-events.txt บรรทัด %d อ่านไม่ออก (ต้องเป็น วันที่ | ชื่องาน | สถานที่ | ลิงก์)" % n,
+                          "en": "extra-events.txt line %d could not be read (it should be: date | event name | place | link)" % n,
+                      })
+                      continue
+                  location = clean(parts[2], 200) if len(parts) > 2 else ""
+                  link = https_only(parts[3]) if len(parts) > 3 else ""
+                  key = hashlib.sha1((link or "%s|%s" % (date, title)).encode("utf-8")).hexdigest()[:12]
+                  events.append({
+                      "id": "extra:" + key,
+                      "source": "thairun" if "thai.run" in link else "extra",
+                      "title": title, "url": link, "date": date, "end_date": "",
+                      "start_time": "", "end_time": "", "location": location, "category": "",
+                      "kind": kind_of(title, "", link), "description": "", "price": "",
+                      "capacity": None, "spots_left": None, "reg_start": "", "reg_end": "", "image": "",
+                  })
+              return events
+
+
+          def read_going(warnings):
+              """Lines of: event number: name, name, name"""
+              going = {}
+              for n, line in read_lines(GOING_FILE):
+                  if not line or line.startswith("#"):
+                      continue
+                  m = re.match(r"^(\d{1,5})\s*[:：=\-]?\s*(.*)$", line)
+                  if not m:
+                      warnings.append({
+                          "th": "going.txt บรรทัด %d อ่านไม่ออก (ต้องเป็น เลขงาน: ชื่อ, ชื่อ)" % n,
+                          "en": "going.txt line %d could not be read (it should be: event number: name, name)" % n,
+                      })
+                      continue
+                  names = re.split(r"[,，、/]", m.group(2))  # commas only, so a name may contain a space
+                  bucket = going.setdefault(int(m.group(1)), [])
+                  for name in names:
+                      name = clean(name, 30)
+                      if name and name.lower() not in [b.lower() for b in bucket] and len(bucket) < 80:
+                          bucket.append(name)
+              return going
+
+
+          def read_clubs(warnings):
+              """Lines of: name | category | activities | website | instagram | facebook | reference link"""
+              clubs = []
+              for n, line in read_lines(CLUBS_FILE):
+                  if not line or line.startswith("#"):
+                      continue
+                  parts = [p.strip() for p in line.split("|")] + [""] * 7
+                  name = clean(parts[0], 120)
+                  if not name:
+                      warnings.append({
+                          "th": "clubs.txt บรรทัด %d ไม่มีชื่อคลับ" % n,
+                          "en": "clubs.txt line %d has no club name" % n,
+                      })
+                      continue
+                  clubs.append({
+                      "name": name,
+                      "category": clean(parts[1], 60),
+                      "activities": clean(parts[2], 200),
+                      "website": https_only(parts[3]),
+                      "instagram": https_only(parts[4]),
+                      "facebook": https_only(parts[5]),
+                      "link": https_only(parts[6]),
+                  })
+              return clubs
+
+
+          # ------------------------------------------------------------- building
+
+          def load_archive():
+              try:
+                  with open(ARCHIVE, encoding="utf-8") as fh:
+                      data = json.load(fh)
+                  if isinstance(data, dict) and isinstance(data.get("events"), list):
+                      return data
+              except (OSError, ValueError):
+                  pass
+              return {"events": [], "codes": {}, "next_code": 1, "sources": {}}
+
+
+          def main():
+              stamp = now()
+              today = stamp.date().isoformat()
+              archive = load_archive()
+              codes = {k: v for k, v in (archive.get("codes") or {}).items() if isinstance(v, int)}
+              next_code = max([archive.get("next_code") or 1] + [v + 1 for v in codes.values()])
+              known = {e["id"]: e for e in archive["events"] if isinstance(e, dict) and "id" in e}
+              sources = archive.get("sources") or {}
+              warnings = []
+              failed = []
+
+              # --- iwelty
+              state = dict(sources.get("iwelty") or {})
+              state.update({"key": "iwelty", "name": "iwelty", "url": "https://iwelty.com", "checked_at": stamp.isoformat()})
+              try:
+                  fresh, notes = fetch_iwelty()
+                  seen = set()
+                  for event in fresh:
+                      old = known.get(event["id"], {})
+                      if not event["price"] and old.get("price"):
+                          event["price"] = old["price"]  # keep the last price we saw if the page could not be read
+                      event["first_seen"] = old.get("first_seen") or stamp.isoformat()
+                      event["gone"] = False
+                      known[event["id"]] = event
+                      seen.add(event["id"])
+                  for event in known.values():
+                      if event.get("source") == "iwelty" and event["id"] not in seen:
+                          event["gone"] = True
+                  state.update({"ok": True, "error": "", "count": len(fresh), "ok_at": stamp.isoformat(), "notes": notes})
+                  log("iwelty: %d events" % len(fresh))
+              except Exception as err:
+                  state.update({"ok": False, "error": str(err)[:300]})
+                  failed.append("iwelty")
+                  log("ERROR iwelty: %s" % err)
+              sources["iwelty"] = state
+
+              # --- events typed in by hand (this file is the whole truth for them)
+              for event_id in [i for i, e in known.items() if e.get("source") in ("extra", "thairun")]:
+                  del known[event_id]
+              for event in read_extra_events(warnings):
+                  event["first_seen"] = stamp.isoformat()
+                  event["gone"] = False
+                  known[event["id"]] = event
+
+              # --- event numbers: given once, never reused
+              for event in sorted(known.values(), key=lambda e: (e["date"], e["title"])):
+                  if event["id"] not in codes:
+                      codes[event["id"]] = next_code
+                      next_code += 1
+                  event["code"] = codes[event["id"]]
+
+              # --- who is going
+              going = read_going(warnings)
+              by_code = {e["code"]: e for e in known.values()}
+              for code in sorted(going):
+                  if code not in by_code:
+                      warnings.append({
+                          "th": "going.txt: ไม่มีงานเลข %d" % code,
+                          "en": "going.txt: there is no event number %d" % code,
+                      })
+              for event in known.values():
+                  event["going"] = going.get(event["code"], [])
+
+              clubs = read_clubs(warnings)
+
+              # --- drop long-past events nobody joined
+              cutoff = (stamp.date() - datetime.timedelta(days=KEEP_PAST_DAYS)).isoformat()
+              events = [e for e in known.values() if (e.get("end_date") or e["date"]) >= cutoff or e["going"]]
+              events.sort(key=lambda e: (e["date"], e.get("start_time") or "99", e["title"]))
+
+              archive_out = {"events": events, "codes": codes, "next_code": next_code, "sources": sources}
+              os.makedirs(os.path.dirname(ARCHIVE), exist_ok=True)
+              with open(ARCHIVE, "w", encoding="utf-8") as fh:
+                  json.dump(archive_out, fh, ensure_ascii=False, indent=1, sort_keys=True)
+                  fh.write("\n")
+
+              # --- the site
+              if os.path.isdir(OUT):
+                  shutil.rmtree(OUT)
+              shutil.copytree(SITE_SRC, OUT)
+              site_data = {
+                  "generated_at": stamp.isoformat(),
+                  "today": today,
+                  "repo": REPO,
+                  "branch": BRANCH,
+                  "sources": [sources[k] for k in sorted(sources)],
+                  "events": events,
+                  "clubs": clubs,
+                  "warnings": warnings,
+              }
+              with open(os.path.join(OUT, "data.json"), "w", encoding="utf-8") as fh:
+                  json.dump(site_data, fh, ensure_ascii=False, separators=(",", ":"))
+              open(os.path.join(OUT, ".nojekyll"), "w").close()
+
+              upcoming = sum(1 for e in events if (e.get("end_date") or e["date"]) >= today)
+              log("site built: %d events (%d upcoming), %d clubs, %d warnings" % (len(events), upcoming, len(clubs), len(warnings)))
+              for w in warnings:
+                  log("WARN %s" % w["en"])
+              if failed:
+                  # The site is still published with the last good data; the run is marked failed afterwards.
+                  with open(os.path.join(ROOT, ".source-failed"), "w", encoding="utf-8") as fh:
+                      fh.write(", ".join(failed))
+
+
+          if __name__ == "__main__":
+              sys.exit(main())
+          EVENTS_BOARD_PY_EOF
+          cat > site/index.html <<'EVENTS_BOARD_HTML_EOF'
+          <!doctype html>
+          <html lang="th">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>ไปงานไหนดี | รวมงานวิ่งและ wellness</title>
+          <meta name="description" content="รวมงานวิ่งและกิจกรรม wellness ที่กำลังจะมา พร้อมรายชื่อว่าใครไปงานไหน อัปเดตทุกวัน 9:00 และ 18:00 น. | Upcoming running and wellness events in Bangkok.">
+          <meta property="og:title" content="ไปงานไหนดี | Which event next?">
+          <meta property="og:description" content="รวมงานวิ่งและ wellness ที่กำลังจะมา ดูว่าใครไปงานไหน | Upcoming running and wellness events, and who is going.">
+          <meta property="og:type" content="website">
+          <meta name="theme-color" content="#10302F">
+          <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310302F'/%3E%3Crect x='6' y='8' width='20' height='16' rx='2' fill='%23fff'/%3E%3Crect x='6' y='8' width='20' height='5' rx='2' fill='%231E4BFF'/%3E%3C/svg%3E">
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+          <style>
+          :root {
+            --mist: #EDF1EE;
+            --paper: #FFFFFF;
+            --ink: #10302F;
+            --ink-soft: #55706C;
+            --line: #C9D4CF;
+            --run: #1E4BFF;
+            --well: #08784F;
+            --class: #F0A202;
+            --warn: #B3261E;
+            --display: "Chakra Petch", "Anuphan", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+            --body: "Anuphan", "Noto Sans Thai", "Leelawadee UI", Tahoma, sans-serif;
+          }
+          * { box-sizing: border-box; }
+          html { -webkit-text-size-adjust: 100%; }
+          body {
+            margin: 0;
+            background: var(--mist);
+            color: var(--ink);
+            font-family: var(--body);
+            font-size: 16px;
+            line-height: 1.6;
+          }
+          a { color: inherit; }
+          button, input { font: inherit; color: inherit; }
+          :focus-visible { outline: 3px solid var(--run); outline-offset: 2px; }
+          [hidden] { display: none !important; }
+          .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+          /* ---------- top */
+          .top { background: var(--ink); color: var(--paper); padding: 14px 0 22px; }
+          .top :focus-visible { outline-color: var(--paper); }
+          .lang { display: flex; justify-content: flex-end; }
+          .lang-set { display: inline-flex; border: 1.5px solid #B9CBC6; border-radius: 999px; overflow: hidden; }
+          .lang button {
+            appearance: none;
+            min-width: 52px;
+            min-height: 36px;
+            padding: 4px 12px;
+            border: 0;
+            background: transparent;
+            color: var(--paper);
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+          }
+          .lang button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+          .top h1 {
+            margin: 6px 0 0;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: clamp(2.3rem, 10.5vw, 4.2rem);
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+          }
+          .top .lede { margin: 10px 0 0; font-size: 1.0625rem; max-width: 34em; }
+          .top .stamp { margin: 6px 0 0; font-size: 0.875rem; color: #B9CBC6; }
+
+          /* ---------- tabs */
+          .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 16px; }
+          .tab {
+            appearance: none;
+            background: transparent;
+            border: 1.5px solid var(--ink);
+            border-right-width: 0;
+            padding: 11px 4px;
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            line-height: 1.3;
+            cursor: pointer;
+          }
+          .tab:first-child { border-radius: 8px 0 0 8px; }
+          .tab:last-child, .tab.is-end { border-radius: 0 8px 8px 0; border-right-width: 1.5px; }
+          .tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+
+          /* ---------- filters */
+          .filters { margin: 16px 0 4px; }
+          .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 16px 6px; margin: 0 -16px; scrollbar-width: none; }
+          .chips::-webkit-scrollbar { display: none; }
+          .chip {
+            appearance: none;
+            flex: none;
+            min-height: 40px;
+            padding: 6px 14px;
+            border: 1.5px solid var(--line);
+            border-radius: 999px;
+            background: var(--paper);
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+          }
+          .chip .n { color: var(--ink-soft); margin-left: 4px; font-weight: 400; }
+          .chip[data-kind]::before {
+            content: "";
+            display: inline-block;
+            width: 10px; height: 10px;
+            margin-right: 7px;
+            border-radius: 2px;
+            background: var(--dot, transparent);
+          }
+          .chip[data-kind="all"]::before { display: none; }
+          .chip[data-kind="run"] { --dot: var(--run); }
+          .chip[data-kind="wellness"] { --dot: var(--well); }
+          .chip[data-kind="class"] { --dot: var(--class); }
+          .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+          .chip[aria-pressed="true"] .n { color: #B9CBC6; }
+          .toggles { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; }
+          .toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+          .toggle input { width: 20px; height: 20px; accent-color: var(--ink); margin: 0; }
+
+          /* ---------- notices */
+          .notice {
+            margin: 12px 0 0;
+            padding: 10px 14px;
+            border-left: 4px solid var(--warn);
+            background: var(--paper);
+            font-size: 0.9375rem;
+          }
+          .notice.soft { border-left-color: var(--class); }
+
+          /* ---------- agenda */
+          .month, .h2 {
+            margin: 26px 0 0;
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.5rem;
+            line-height: 1.25;
+          }
+          .day {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin: 18px 0 8px;
+            padding-bottom: 6px;
+            border-bottom: 1.5px solid var(--ink);
+          }
+          .day .d { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; }
+          .day .rel { font-size: 0.875rem; color: var(--ink-soft); }
+          .day.is-today .rel { color: var(--ink); font-weight: 600; }
+          .cards { display: grid; gap: 10px; grid-template-columns: 1fr; }
+          @media (min-width: 760px) { .cards { grid-template-columns: 1fr 1fr; gap: 12px; } }
+
+          .ev {
+            --kind: var(--well);
+            display: grid;
+            grid-template-columns: 84px 1fr;
+            gap: 14px;
+            padding: 12px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+          }
+          .ev[data-kind="run"] { --kind: var(--run); }
+          .ev[data-kind="class"] { --kind: var(--class); }
+
+          .poster {
+            position: relative;
+            display: block;
+            width: 84px;
+            aspect-ratio: 3 / 4;
+            border-radius: 4px;
+            background: color-mix(in srgb, var(--kind) 16%, var(--paper));
+            text-decoration: none;
+          }
+          .poster img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; display: block; }
+
+          /* the event number, worn like a race bib pinned to the poster */
+          .bib {
+            position: absolute;
+            left: -7px;
+            bottom: -7px;
+            min-width: 44px;
+            padding: 9px 6px 3px;
+            background:
+              radial-gradient(circle at 5px 4px, var(--paper) 1.4px, transparent 1.7px),
+              radial-gradient(circle at calc(100% - 5px) 4px, var(--paper) 1.4px, transparent 1.7px),
+              linear-gradient(var(--kind) 0 8px, var(--paper) 8px);
+            border: 1.5px solid var(--ink);
+            border-radius: 3px;
+            box-shadow: 2px 2px 0 rgba(16, 48, 47, 0.25);
+            color: var(--ink);
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1.15;
+            text-align: center;
+            transform: rotate(-5deg);
+          }
+
+          .ev-body { min-width: 0; display: flex; flex-direction: column; }
+          .ev-title {
+            margin: 0;
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1.0625rem;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+          }
+          .ev-title a { text-decoration: none; }
+          .ev-title a:hover { text-decoration: underline; }
+          .ev-meta { margin: 4px 0 0; font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.45; overflow-wrap: anywhere; }
+          .ev-meta strong { color: var(--ink); font-weight: 600; }
+          .ev-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
+          .ev-foot .ev-meta { margin: 0; }
+          .price { font-family: var(--display); font-weight: 700; font-size: 1.0625rem; }
+          .status { font-size: 0.875rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; border: 1.5px solid transparent; }
+          .status--open, .status--few { background: var(--ink); color: var(--paper); }
+          .status--soon { border-color: var(--ink); }
+          .status--full, .status--closed, .status--gone, .status--past { padding-left: 0; padding-right: 0; color: var(--ink-soft); }
+          .seats { margin-top: 8px; font-size: 0.875rem; color: var(--ink-soft); }
+          .seats .bar { display: block; height: 5px; margin-top: 4px; background: var(--mist); border-radius: 3px; overflow: hidden; }
+          .seats .bar i { display: block; height: 100%; background: var(--kind); }
+          .going { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 0.9375rem; }
+          .going b { font-weight: 600; }
+
+          .ev.is-off .poster img { filter: grayscale(1); opacity: 0.65; }
+          .ev.is-off .ev-title { color: var(--ink-soft); }
+
+          .empty { margin: 28px 0; padding: 22px 16px; background: var(--paper); border: 1px dashed var(--line); border-radius: 6px; text-align: center; }
+          .empty p { margin: 0; }
+
+          /* ---------- past */
+          .past { margin: 30px 0 0; }
+          .past summary { cursor: pointer; font-family: var(--display); font-weight: 600; padding: 10px 0; }
+          .rows { list-style: none; margin: 0; padding: 0; }
+          .rows li { display: grid; grid-template-columns: 5.2em 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+          .rows .when { color: var(--ink-soft); }
+          .rows .who { display: block; color: var(--ink-soft); }
+
+          /* ---------- people */
+          .sub { margin: 4px 0 12px; color: var(--ink-soft); font-size: 0.9375rem; }
+          .board { border: 1px solid var(--line); border-radius: 6px; background: var(--paper); overflow: hidden; }
+          .board-head, .person > summary {
+            display: grid;
+            grid-template-columns: 2.2em 1fr 3.6em 3.6em 3.6em;
+            gap: 6px;
+            align-items: center;
+            padding: 10px 12px;
+          }
+          .board-head { background: var(--ink); color: var(--paper); font-size: 0.8125rem; font-weight: 500; }
+          .board-head span:nth-child(n+3), .person > summary span:nth-child(n+3) { text-align: right; }
+          .person + .person { border-top: 1px solid var(--line); }
+          .person > summary { cursor: pointer; list-style: none; }
+          .person > summary::-webkit-details-marker { display: none; }
+          .person .rank { font-family: var(--display); font-weight: 700; color: var(--ink-soft); }
+          .person .name { font-weight: 600; overflow-wrap: anywhere; }
+          .person .num { font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; }
+          .person .total { font-weight: 700; font-size: 1.125rem; }
+          .person[open] > summary { background: var(--mist); }
+          .person .rows { padding: 0 12px 8px; }
+          .person .rows li:first-child { border-top: 0; }
+          .howto { margin: 22px 0 0; padding: 14px 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+          .howto h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 600; font-size: 1.0625rem; }
+          .howto p { margin: 0 0 8px; font-size: 0.9375rem; }
+          .howto code { display: block; padding: 8px 10px; margin: 0 0 10px; background: var(--mist); border-radius: 4px; font-family: var(--body); font-size: 0.9375rem; }
+          .link {
+            display: inline-block;
+            padding: 9px 16px;
+            border-radius: 8px;
+            background: var(--ink);
+            color: var(--paper);
+            font-weight: 600;
+            text-decoration: none;
+          }
+
+          /* ---------- clubs */
+          .search {
+            width: 100%;
+            min-height: 46px;
+            padding: 8px 14px;
+            border: 1.5px solid var(--line);
+            border-radius: 8px;
+            background: var(--paper);
+          }
+          .search::placeholder { color: var(--ink-soft); }
+          .club-group {
+            margin: 22px 0 0;
+            padding-bottom: 6px;
+            border-bottom: 1.5px solid var(--ink);
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 1.0625rem;
+          }
+          .club-group .n { font-family: var(--body); font-weight: 400; font-size: 0.875rem; color: var(--ink-soft); margin-left: 8px; }
+          .clubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: 28px; }
+          @media (min-width: 760px) { .clubs { grid-template-columns: 1fr 1fr; } }
+          .club { padding: 12px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+          .club h4 { margin: 0; font-weight: 600; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; }
+          .club .acts { margin: 2px 0 0; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.45; }
+          .club .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 4px; }
+          .club .links a { display: inline-flex; align-items: center; min-height: 36px; font-size: 0.9375rem; font-weight: 500; text-underline-offset: 3px; }
+
+          footer { margin: 44px 0 0; padding: 20px 0 36px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.875rem; }
+          footer p { margin: 0 0 4px; }
+          </style>
+          </head>
+          <body>
+
+          <header class="top">
+            <div class="wrap">
+              <div class="lang">
+                <div class="lang-set" role="group" aria-label="ภาษา / Language">
+                  <button type="button" id="lang-th" lang="th" aria-pressed="true">ไทย</button>
+                  <button type="button" id="lang-en" lang="en" aria-pressed="false">EN</button>
+                </div>
+              </div>
+              <h1 id="site-title">ไปงานไหนดี</h1>
+              <p class="lede" id="lede">รวมงานวิ่งและ wellness ที่กำลังจะมา</p>
+              <p class="stamp" id="stamp">กำลังโหลดข้อมูล</p>
+            </div>
+          </header>
+
+          <main class="wrap">
+            <div class="tabs" role="tablist">
+              <button class="tab" role="tab" id="tab-events" aria-controls="view-events" aria-selected="true">งานที่จะมา</button>
+              <button class="tab" role="tab" id="tab-people" aria-controls="view-people" aria-selected="false">ใครไปงานไหน</button>
+              <button class="tab" role="tab" id="tab-clubs" aria-controls="view-clubs" aria-selected="false">คลับ</button>
+            </div>
+
+            <div id="notices"></div>
+
+            <section id="view-events" role="tabpanel" aria-labelledby="tab-events">
+              <div class="filters">
+                <div class="chips" id="chips" role="group"></div>
+                <div class="toggles">
+                  <label class="toggle"><input type="checkbox" id="only-open"> <span id="only-open-text">เฉพาะงานที่ยังสมัครได้</span></label>
+                  <label class="toggle"><input type="checkbox" id="only-ours"> <span id="only-ours-text">เฉพาะงานที่พวกเราไป</span></label>
+                </div>
+              </div>
+              <div id="agenda" aria-live="polite"></div>
+              <details class="past" id="past" hidden>
+                <summary id="past-summary"></summary>
+                <ul class="rows" id="past-rows"></ul>
+              </details>
+            </section>
+
+            <section id="view-people" role="tabpanel" aria-labelledby="tab-people" hidden>
+              <div id="people"></div>
+            </section>
+
+            <section id="view-clubs" role="tabpanel" aria-labelledby="tab-clubs" hidden>
+              <h2 class="h2" id="clubs-title"></h2>
+              <p class="sub" id="clubs-sub"></p>
+              <input class="search" id="club-search" type="search" autocomplete="off">
+              <div class="filters"><div class="chips" id="club-chips" role="group"></div></div>
+              <div id="club-list" aria-live="polite"></div>
+            </section>
+          </main>
+
+          <footer>
+            <div class="wrap">
+              <p id="credit"></p>
+              <p id="schedule"></p>
+            </div>
+          </footer>
+
+          <script>
+          (function () {
+            "use strict";
+
+            var STR = {
+              th: {
+                title: "ไปงานไหนดี",
+                docTitle: "ไปงานไหนดี | รวมงานวิ่งและ wellness",
+                ledeDefault: "รวมงานวิ่งและ wellness ที่กำลังจะมา",
+                lede: function (n, open) { return "มี " + n + " งานรออยู่ ยังสมัครได้ " + open + " งาน"; },
+                loading: "กำลังโหลดข้อมูล",
+                updated: function (when) { return "อัปเดตล่าสุด " + when; },
+                today: "วันนี้", tomorrow: "พรุ่งนี้",
+                stampAt: function (n, date, time) { return (n === 0 ? "วันนี้" : n === 1 ? "เมื่อวาน" : date) + " " + time + " น."; },
+                inDays: function (n) { return "อีก " + n + " วัน"; },
+                ongoing: "กำลังจัดอยู่",
+                clock: function (time) { return time + " น."; },
+                tabEvents: "งานที่จะมา", tabPeople: "ใครไปงานไหน", tabClubs: "คลับ",
+                kindAll: "ทั้งหมด", kindRun: "วิ่ง", kindWellness: "Wellness", kindClass: "คลาส",
+                kindGroup: "ประเภทงาน",
+                onlyOpen: "เฉพาะงานที่ยังสมัครได้", onlyOurs: "เฉพาะงานที่พวกเราไป",
+                stPast: "ผ่านไปแล้ว", stGone: "ไม่อยู่ในเว็บต้นทางแล้ว", stFull: "เต็มแล้ว", stClosed: "ปิดรับแล้ว",
+                stSoon: function (date) { return "เปิดรับ " + date; },
+                stFew: "ใกล้เต็ม", stOpen: "เปิดรับ",
+                free: "ฟรี",
+                seats: function (a, b) { return "เหลือ " + a + " จาก " + b + " ที่"; },
+                going: function (n) { return "พวกเราไป " + n + " คน "; },
+                fromThaiRun: "จาก thai.run", byHand: "เพิ่มเอง",
+                until: function (date) { return "ถึง " + date; },
+                openPage: function (title) { return "เปิดหน้างาน " + title; },
+                eventNo: function (n) { return "เลขงาน " + n; },
+                emptyFilter: "ไม่มีงานที่ตรงกับตัวกรองนี้ ลองเอาตัวกรองออก",
+                emptyNone: "ตอนนี้ยังไม่มีงานที่กำลังจะมา เว็บจะเช็กใหม่รอบ 9:00 และ 18:00 น.",
+                pastSummary: function (n) { return "งานที่ผ่านไปแล้ว " + n + " งาน"; },
+                went: function (n) { return "ไป " + n + " คน: "; },
+                boardTitle: "ตารางรวม",
+                boardSub: "นับจากจำนวนงานที่ลงชื่อไว้ กดที่ชื่อเพื่อดูว่าไปงานไหนบ้าง",
+                colName: "ชื่อ", colNext: "จะไป", colDone: "ไปแล้ว", colTotal: "รวม",
+                emptyPeople: "ยังไม่มีใครลงชื่อไปงานไหน ใส่ชื่อคนแรกได้ตามวิธีด้านล่าง",
+                howTitle: "วิธีลงชื่อ",
+                howText: "เปิดไฟล์รายชื่อ แล้วพิมพ์เลขงาน (ตัวเลขบนป้ายที่ติดอยู่กับรูปของงาน) ตามด้วยชื่อคนที่ไป บรรทัดละหนึ่งงาน",
+                howCode: "เลขงาน: ชื่อ, ชื่อ, ชื่อ",
+                openNames: "เปิดไฟล์รายชื่อ",
+                namesNote: "ไฟล์รายชื่อคือ going.txt ใน GitHub ของเว็บนี้",
+                addTitle: "เพิ่มงานที่ไม่มีในเว็บ",
+                addText: "งานจากที่อื่นเพิ่มเองได้ในไฟล์งานเพิ่มเติม บรรทัดละหนึ่งงาน",
+                addCode: "วันที่ | ชื่องาน | สถานที่ | ลิงก์สมัคร",
+                openExtra: "เปิดไฟล์งานเพิ่มเติม",
+                failed: function (name) { return "รอบล่าสุดดึงข้อมูลจาก " + name + " ไม่สำเร็จ"; },
+                failedShowing: function (when) { return " ข้อมูลที่เห็นเป็นของรอบ " + when; },
+                failedNoData: " จึงยังไม่มีข้อมูลจากเว็บนี้",
+                stale: "เว็บไม่ได้อัปเดตมาเกินหนึ่งวันแล้ว ที่ว่างและสถานะรับสมัครอาจไม่ตรงกับเว็บต้นทาง",
+                loadFail: "โหลดข้อมูลงานไม่ได้ ลองรีเฟรชหน้านี้อีกครั้ง",
+                creditBefore: "ข้อมูลงานจาก ", creditAfter: " รายละเอียดและการสมัครให้ดูที่หน้าของงานนั้น",
+                schedule: "อัปเดตอัตโนมัติทุกวัน 9:00 และ 18:00 น.",
+                clubsTitle: "คลับและชุมชน",
+                clubsSub: function (n) { return n + " แห่ง ส่วนใหญ่อยู่ในกรุงเทพฯ ลิงก์บางส่วนเป็นลิงก์อ้างอิง ยังไม่ได้ยืนยันกับช่องทางทางการของคลับ"; },
+                clubSearch: "ค้นหาชื่อคลับหรือกิจกรรม",
+                clubGroup: "หมวดคลับ",
+                clubsEmpty: "ไม่พบคลับที่ตรงกับคำค้น",
+                linkWeb: "เว็บไซต์", linkRef: "ลิงก์อ้างอิง",
+                cats: {
+                  "Wellness & Lifestyle": "Wellness และไลฟ์สไตล์", "Running & Walking": "วิ่งและเดิน",
+                  "Pilates & Barre": "พิลาทิสและบาร์", "Yoga & Mindfulness": "โยคะและสมาธิ",
+                  "Fitness & Training": "ฟิตเนสและเทรนนิ่ง", "Recovery & Longevity": "ฟื้นฟูร่างกายและ Longevity",
+                  "Cycling": "ปั่นจักรยาน", "Racket Sports": "กีฬาแร็กเก็ต", "Dance & Movement": "เต้นและ Movement",
+                  "Outdoor & Adventure": "กิจกรรมกลางแจ้ง", "Women's Community": "ชุมชนผู้หญิง",
+                  "Wellness Festivals": "เทศกาล Wellness"
+                }
+              },
+              en: {
+                title: "Which event next?",
+                docTitle: "Which event next? | Running and wellness events",
+                ledeDefault: "Upcoming running and wellness events",
+                lede: function (n, open) { return n + (n === 1 ? " event" : " events") + " coming up, " + open + " still open to join"; },
+                loading: "Loading",
+                updated: function (when) { return "Last updated " + when; },
+                today: "Today", tomorrow: "Tomorrow",
+                stampAt: function (n, date, time) { return (n === 0 ? "today" : n === 1 ? "yesterday" : date) + " at " + time; },
+                inDays: function (n) { return "in " + n + " days"; },
+                ongoing: "On now",
+                clock: function (time) { return time; },
+                tabEvents: "Upcoming", tabPeople: "Who's going", tabClubs: "Clubs",
+                kindAll: "All", kindRun: "Running", kindWellness: "Wellness", kindClass: "Classes",
+                kindGroup: "Event type",
+                onlyOpen: "Only events still open", onlyOurs: "Only events we're going to",
+                stPast: "Past", stGone: "No longer listed at the source", stFull: "Full", stClosed: "Sign-up closed",
+                stSoon: function (date) { return "Opens " + date; },
+                stFew: "Almost full", stOpen: "Open",
+                free: "Free",
+                seats: function (a, b) { return a + " of " + b + " spots left"; },
+                going: function (n) { return n + " of us going "; },
+                fromThaiRun: "From thai.run", byHand: "Added by hand",
+                until: function (date) { return "Until " + date; },
+                openPage: function (title) { return "Open the page for " + title; },
+                eventNo: function (n) { return "Event number " + n; },
+                emptyFilter: "No events match these filters. Try removing one.",
+                emptyNone: "No upcoming events right now. The site checks again at 9:00 and 18:00.",
+                pastSummary: function (n) { return n + (n === 1 ? " past event" : " past events"); },
+                went: function (n) { return n + " went: "; },
+                boardTitle: "Standings",
+                boardSub: "Ranked by the number of events each person signed up for. Tap a name to see which ones.",
+                colName: "Name", colNext: "Going", colDone: "Been", colTotal: "Total",
+                emptyPeople: "Nobody has signed up for an event yet. Add the first name using the steps below.",
+                howTitle: "How to sign up",
+                howText: "Open the names file and type the event number (the number on the tag pinned to the event's picture), then the names of the people going. One event per line.",
+                howCode: "event number: name, name, name",
+                openNames: "Open the names file",
+                namesNote: "The names file is going.txt in this site's GitHub repository.",
+                addTitle: "Add an event that isn't listed",
+                addText: "Events from anywhere else can be added by hand in the extra events file, one per line.",
+                addCode: "date | event name | place | sign-up link",
+                openExtra: "Open the extra events file",
+                failed: function (name) { return "The latest check of " + name + " failed."; },
+                failedShowing: function (when) { return " Showing data from " + when + "."; },
+                failedNoData: " There is no data from this site yet.",
+                stale: "This site has not updated for over a day. Spots left and sign-up status may not match the source.",
+                loadFail: "Could not load the events. Refresh the page to try again.",
+                creditBefore: "Event data from ", creditAfter: ". Details and sign-up are on each event's own page.",
+                schedule: "Updates automatically every day at 9:00 and 18:00, Bangkok time.",
+                clubsTitle: "Clubs and communities",
+                clubsSub: function (n) { return n + " clubs, mostly in Bangkok. Some links are reference links that have not been checked against the club's official channel."; },
+                clubSearch: "Search clubs or activities",
+                clubGroup: "Club category",
+                clubsEmpty: "No clubs match your search.",
+                linkWeb: "Website", linkRef: "Reference link",
+                cats: {}
+              }
+            };
+
+            var state = { lang: "th", tab: "events", kind: "all", onlyOpen: false, onlyOurs: false, clubCat: "all", clubQuery: "", data: null, today: "", loadFailed: false };
+            var T = STR.th;
+
+            function $(id) { return document.getElementById(id); }
+            function el(tag, cls, text) {
+              var node = document.createElement(tag);
+              if (cls) node.className = cls;
+              if (text != null) node.textContent = text;
+              return node;
+            }
+            function anchor(url, text, cls) {
+              var a = el("a", cls, text);
+              a.href = url; a.target = "_blank"; a.rel = "noopener";
+              return a;
+            }
+            function safeUrl(url) { return typeof url === "string" && url.indexOf("https://") === 0 ? url : ""; }
+            function locale() { return state.lang === "th" ? "th-TH" : "en-GB"; }
+            function bangkokDay(date) {
+              return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit" }).format(date);
+            }
+            function asDate(iso) { var p = iso.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+            function fmt(iso, opts) { opts.timeZone = "UTC"; return new Intl.DateTimeFormat(locale(), opts).format(asDate(iso)); }
+            function dayLabel(iso) { return fmt(iso, { weekday: "long", day: "numeric", month: "short" }); }
+            function shortDate(iso) { return fmt(iso, { day: "numeric", month: "short" }); }
+            function monthLabel(iso) { return fmt(iso, { month: "long", year: "numeric" }); }
+            function daysFromToday(iso) { return Math.round((asDate(iso) - asDate(state.today)) / 86400000); }
+            function relLabel(iso) {
+              var n = daysFromToday(iso);
+              if (n === 0) return T.today;
+              if (n === 1) return T.tomorrow;
+              return n > 1 ? T.inDays(n) : "";
+            }
+            function stampLabel(isoTime) {
+              var d = new Date(isoTime);
+              var day = bangkokDay(d);
+              var time = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Bangkok", hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
+              var n = Math.round((asDate(state.today) - asDate(day)) / 86400000);
+              return T.stampAt(n, shortDate(day), time);
+            }
+            function lastDay(ev) { return ev.end_date || ev.date; }
+            function isPast(ev) { return lastDay(ev) < state.today; }
+
+            // What a person can do about this event right now.
+            function statusOf(ev) {
+              if (isPast(ev)) return { key: "past", text: T.stPast };
+              if (ev.gone) return { key: "gone", text: T.stGone };
+              if (ev.source !== "iwelty") return null;
+              if (ev.capacity > 0 && ev.spots_left === 0) return { key: "full", text: T.stFull };
+              if (ev.reg_end && ev.reg_end < state.today) return { key: "closed", text: T.stClosed };
+              if (ev.reg_start && ev.reg_start > state.today) return { key: "soon", text: T.stSoon(shortDate(ev.reg_start)) };
+              if (ev.capacity > 0 && ev.spots_left != null && (ev.spots_left <= 5 || ev.spots_left / ev.capacity <= 0.2)) {
+                return { key: "few", text: T.stFew };
+              }
+              return { key: "open", text: T.stOpen };
+            }
+            function canJoin(ev) {
+              var s = statusOf(ev);
+              return !s || s.key === "open" || s.key === "few" || s.key === "soon";
+            }
+            function timeLabel(ev) {
+              if (!ev.start_time) return "";
+              return T.clock(ev.start_time + (ev.end_time ? "–" + ev.end_time : ""));
+            }
+            function priceLabel(price) { return price === "ฟรี" ? T.free : price; }
+
+            function card(ev) {
+              var status = statusOf(ev);
+              var url = safeUrl(ev.url);
+              var node = el("article", "ev");
+              node.dataset.kind = ev.kind;
+              if (status && (status.key === "full" || status.key === "closed" || status.key === "gone")) node.classList.add("is-off");
+
+              var poster = el(url ? "a" : "div", "poster");
+              if (url) { poster.href = url; poster.target = "_blank"; poster.rel = "noopener"; poster.setAttribute("aria-label", T.openPage(ev.title)); }
+              var img = safeUrl(ev.image);
+              if (img) {
+                var pic = el("img");
+                pic.loading = "lazy"; pic.decoding = "async"; pic.alt = ""; pic.src = img;
+                pic.referrerPolicy = "no-referrer";
+                pic.onerror = function () { pic.remove(); };
+                poster.appendChild(pic);
+              }
+              var bib = el("span", "bib", String(ev.code));
+              bib.title = T.eventNo(ev.code);
+              poster.appendChild(bib);
+              node.appendChild(poster);
+
+              var body = el("div", "ev-body");
+              var title = el("h3", "ev-title");
+              if (url) title.appendChild(anchor(url, ev.title));
+              else title.textContent = ev.title;
+              body.appendChild(title);
+
+              var when = timeLabel(ev);
+              if (ev.end_date && ev.end_date !== ev.date) when = T.until(shortDate(ev.end_date)) + (when ? " " + when : "");
+              if (when) { var w = el("p", "ev-meta"); w.appendChild(el("strong", null, when)); body.appendChild(w); }
+              if (ev.location) body.appendChild(el("p", "ev-meta", ev.location));
+
+              var foot = el("div", "ev-foot");
+              if (ev.price) foot.appendChild(el("span", "price", priceLabel(ev.price)));
+              if (status) foot.appendChild(el("span", "status status--" + status.key, status.text));
+              if (ev.source === "thairun") foot.appendChild(el("span", "ev-meta", T.fromThaiRun));
+              else if (ev.source !== "iwelty") foot.appendChild(el("span", "ev-meta", T.byHand));
+              if (foot.childNodes.length) body.appendChild(foot);
+
+              if (status && (status.key === "open" || status.key === "few") && ev.capacity > 0 && ev.spots_left != null) {
+                var seats = el("div", "seats", T.seats(ev.spots_left, ev.capacity));
+                var bar = el("span", "bar"); var fill = el("i");
+                fill.style.width = Math.max(0, Math.min(100, Math.round((1 - ev.spots_left / ev.capacity) * 100))) + "%";
+                bar.appendChild(fill); seats.appendChild(bar); body.appendChild(seats);
+              }
+              if (ev.going && ev.going.length) {
+                var g = el("p", "going");
+                g.appendChild(el("b", null, T.going(ev.going.length)));
+                g.appendChild(document.createTextNode(ev.going.join(", ")));
+                body.appendChild(g);
+              }
+              node.appendChild(body);
+              return node;
+            }
+
+            function renderChips(upcoming) {
+              var labels = { all: T.kindAll, run: T.kindRun, wellness: T.kindWellness, "class": T.kindClass };
+              var box = $("chips");
+              box.textContent = "";
+              box.setAttribute("aria-label", T.kindGroup);
+              ["all", "run", "wellness", "class"].forEach(function (kind) {
+                var n = upcoming.filter(function (e) { return kind === "all" || e.kind === kind; }).length;
+                if (kind !== "all" && n === 0) return;
+                var chip = el("button", "chip", labels[kind]);
+                chip.type = "button";
+                chip.dataset.kind = kind;
+                chip.setAttribute("aria-pressed", String(state.kind === kind));
+                chip.appendChild(el("span", "n", String(n)));
+                chip.addEventListener("click", function () { state.kind = kind; renderEvents(); });
+                box.appendChild(chip);
+              });
+            }
+
+            function eventRow(ev, withNames) {
+              var li = el("li");
+              li.appendChild(el("span", "when", shortDate(ev.date)));
+              var what = el("span");
+              var url = safeUrl(ev.url);
+              if (url) what.appendChild(anchor(url, ev.title));
+              else what.appendChild(document.createTextNode(ev.title));
+              if (withNames && ev.going && ev.going.length) what.appendChild(el("span", "who", T.went(ev.going.length) + ev.going.join(", ")));
+              li.appendChild(what);
+              return li;
+            }
+
+            function renderEvents() {
+              var events = state.data.events;
+              var upcoming = events.filter(function (e) { return !isPast(e); });
+              renderChips(upcoming);
+
+              var shown = upcoming.filter(function (e) {
+                if (state.kind !== "all" && e.kind !== state.kind) return false;
+                if (state.onlyOpen && !canJoin(e)) return false;
+                if (state.onlyOurs && !(e.going && e.going.length)) return false;
+                return true;
+              });
+
+              var agenda = $("agenda");
+              agenda.textContent = "";
+              if (!shown.length) {
+                var empty = el("div", "empty");
+                empty.appendChild(el("p", null, upcoming.length ? T.emptyFilter : T.emptyNone));
+                agenda.appendChild(empty);
+              }
+              var month = "", day = "", grid = null;
+              shown.forEach(function (ev) {
+                if (ev.date.slice(0, 7) !== month) {
+                  month = ev.date.slice(0, 7);
+                  agenda.appendChild(el("h2", "month", monthLabel(ev.date)));
+                  day = "";
+                }
+                if (ev.date !== day) {
+                  day = ev.date;
+                  var head = el("div", "day");
+                  if (ev.date <= state.today) head.classList.add("is-today");
+                  head.appendChild(el("span", "d", dayLabel(ev.date)));
+                  head.appendChild(el("span", "rel", ev.date < state.today ? T.ongoing : relLabel(ev.date)));
+                  agenda.appendChild(head);
+                  grid = el("div", "cards");
+                  agenda.appendChild(grid);
+                }
+                grid.appendChild(card(ev));
+              });
+
+              var past = events.filter(isPast).reverse();
+              $("past").hidden = !past.length;
+              $("past-summary").textContent = T.pastSummary(past.length);
+              var rows = $("past-rows");
+              rows.textContent = "";
+              past.forEach(function (ev) { rows.appendChild(eventRow(ev, true)); });
+            }
+
+            function editLink(file, text) {
+              var d = state.data;
+              if (!d.repo) return null;
+              return anchor("https://github.com/" + d.repo + "/edit/" + (d.branch || "main") + "/" + file, text, "link");
+            }
+
+            function renderPeople() {
+              var box = $("people");
+              box.textContent = "";
+              var people = {};
+              state.data.events.forEach(function (ev) {
+                (ev.going || []).forEach(function (name) {
+                  var key = name.toLowerCase();
+                  if (!people[key]) people[key] = { name: name, next: [], done: [] };
+                  (isPast(ev) ? people[key].done : people[key].next).push(ev);
+                });
+              });
+              var list = Object.keys(people).map(function (k) { return people[k]; });
+              list.sort(function (a, b) {
+                var ta = a.next.length + a.done.length, tb = b.next.length + b.done.length;
+                return tb - ta || b.done.length - a.done.length || a.name.localeCompare(b.name, "th");
+              });
+
+              box.appendChild(el("h2", "h2", T.boardTitle));
+              if (!list.length) {
+                var empty = el("div", "empty");
+                empty.appendChild(el("p", null, T.emptyPeople));
+                box.appendChild(empty);
+              } else {
+                box.appendChild(el("p", "sub", T.boardSub));
+                var board = el("div", "board");
+                var head = el("div", "board-head");
+                ["", T.colName, T.colNext, T.colDone, T.colTotal].forEach(function (t) { head.appendChild(el("span", null, t)); });
+                board.appendChild(head);
+                var rank = 0, prev = -1;
+                list.forEach(function (p, i) {
+                  var total = p.next.length + p.done.length;
+                  if (total !== prev) { rank = i + 1; prev = total; }
+                  var row = el("details", "person");
+                  var sum = el("summary");
+                  sum.appendChild(el("span", "rank", String(rank)));
+                  sum.appendChild(el("span", "name", p.name));
+                  sum.appendChild(el("span", "num", String(p.next.length)));
+                  sum.appendChild(el("span", "num", String(p.done.length)));
+                  sum.appendChild(el("span", "num total", String(total)));
+                  row.appendChild(sum);
+                  var rows = el("ul", "rows");
+                  p.next.concat(p.done.slice().reverse()).forEach(function (ev) { rows.appendChild(eventRow(ev, false)); });
+                  row.appendChild(rows);
+                  board.appendChild(row);
+                });
+                box.appendChild(board);
+              }
+
+              (state.data.warnings || []).forEach(function (w) {
+                box.appendChild(el("p", "notice soft", typeof w === "string" ? w : (w[state.lang] || w.th || w.en)));
+              });
+
+              var how = el("div", "howto");
+              how.appendChild(el("h3", null, T.howTitle));
+              how.appendChild(el("p", null, T.howText));
+              how.appendChild(el("code", null, T.howCode));
+              how.appendChild(editLink("going.txt", T.openNames) || el("p", null, T.namesNote));
+              box.appendChild(how);
+
+              var add = el("div", "howto");
+              add.appendChild(el("h3", null, T.addTitle));
+              add.appendChild(el("p", null, T.addText));
+              add.appendChild(el("code", null, T.addCode));
+              var edit = editLink("extra-events.txt", T.openExtra);
+              if (edit) add.appendChild(edit);
+              box.appendChild(add);
+            }
+
+            function catLabel(cat) { return T.cats[cat] || cat; }
+
+            function renderClubs() {
+              var clubs = state.data.clubs || [];
+              $("tab-clubs").hidden = !clubs.length;
+              $("tab-people").classList.toggle("is-end", !clubs.length);
+              $("clubs-title").textContent = T.clubsTitle;
+              $("clubs-sub").textContent = T.clubsSub(clubs.length);
+              $("club-search").placeholder = T.clubSearch;
+              $("club-search").setAttribute("aria-label", T.clubSearch);
+
+              var q = state.clubQuery.trim().toLowerCase();
+              var matches = clubs.filter(function (c) {
+                return !q || (c.name + " " + c.activities + " " + c.category + " " + catLabel(c.category)).toLowerCase().indexOf(q) !== -1;
+              });
+              var cats = [];
+              clubs.forEach(function (c) { if (cats.indexOf(c.category) === -1) cats.push(c.category); });
+
+              var chips = $("club-chips");
+              chips.textContent = "";
+              chips.setAttribute("aria-label", T.clubGroup);
+              ["all"].concat(cats).forEach(function (cat) {
+                var n = matches.filter(function (c) { return cat === "all" || c.category === cat; }).length;
+                var chip = el("button", "chip", cat === "all" ? T.kindAll : catLabel(cat));
+                chip.type = "button";
+                chip.setAttribute("aria-pressed", String(state.clubCat === cat));
+                chip.appendChild(el("span", "n", String(n)));
+                chip.addEventListener("click", function () { state.clubCat = cat; renderClubs(); });
+                chips.appendChild(chip);
+              });
+
+              var box = $("club-list");
+              box.textContent = "";
+              var shown = matches.filter(function (c) { return state.clubCat === "all" || c.category === state.clubCat; });
+              if (!shown.length) {
+                var empty = el("div", "empty");
+                empty.appendChild(el("p", null, T.clubsEmpty));
+                box.appendChild(empty);
+                return;
+              }
+              cats.forEach(function (cat) {
+                var group = shown.filter(function (c) { return c.category === cat; });
+                if (!group.length) return;
+                var head = el("h3", "club-group", catLabel(cat));
+                head.appendChild(el("span", "n", String(group.length)));
+                box.appendChild(head);
+                var list = el("ul", "clubs");
+                group.forEach(function (c) {
+                  var li = el("li", "club");
+                  li.appendChild(el("h4", null, c.name));
+                  if (c.activities) li.appendChild(el("p", "acts", c.activities));
+                  var links = el("div", "links");
+                  [[c.website, T.linkWeb], [c.instagram, "Instagram"], [c.facebook, "Facebook"], [c.link, T.linkRef]].forEach(function (pair) {
+                    var url = safeUrl(pair[0]);
+                    if (url) links.appendChild(anchor(url, pair[1]));
+                  });
+                  if (links.childNodes.length) li.appendChild(links);
+                  list.appendChild(li);
+                });
+                box.appendChild(list);
+              });
+            }
+
+            function renderNotices() {
+              var box = $("notices");
+              box.textContent = "";
+              if (state.loadFailed) { box.appendChild(el("p", "notice", T.loadFail)); return; }
+              var d = state.data;
+              if (!d) return;
+              d.sources.forEach(function (s) {
+                if (s.ok === false) {
+                  box.appendChild(el("p", "notice", T.failed(s.name) + (s.ok_at ? T.failedShowing(stampLabel(s.ok_at)) : T.failedNoData)));
+                }
+              });
+              if ((Date.now() - new Date(d.generated_at).getTime()) / 3600000 > 30) box.appendChild(el("p", "notice", T.stale));
+            }
+
+            function renderHeader() {
+              document.documentElement.lang = state.lang;
+              document.title = T.docTitle;
+              $("lang-th").setAttribute("aria-pressed", String(state.lang === "th"));
+              $("lang-en").setAttribute("aria-pressed", String(state.lang === "en"));
+              $("site-title").textContent = T.title;
+              $("tab-events").textContent = T.tabEvents;
+              $("tab-people").textContent = T.tabPeople;
+              $("tab-clubs").textContent = T.tabClubs;
+              $("only-open-text").textContent = T.onlyOpen;
+              $("only-ours-text").textContent = T.onlyOurs;
+              $("schedule").textContent = T.schedule;
+              var d = state.data;
+              if (!d) {
+                $("lede").textContent = T.ledeDefault;
+                $("stamp").textContent = state.loadFailed ? "" : T.loading;
+                $("credit").textContent = "";
+                return;
+              }
+              var upcoming = d.events.filter(function (e) { return !isPast(e); });
+              $("lede").textContent = upcoming.length ? T.lede(upcoming.length, upcoming.filter(canJoin).length) : T.ledeDefault;
+              $("stamp").textContent = T.updated(stampLabel(d.generated_at));
+              var credit = $("credit");
+              credit.textContent = T.creditBefore;
+              d.sources.filter(function (s) { return safeUrl(s.url); }).forEach(function (s, i) {
+                if (i) credit.appendChild(document.createTextNode(", "));
+                credit.appendChild(anchor(s.url, s.name));
+              });
+              credit.appendChild(document.createTextNode(T.creditAfter));
+            }
+
+            function renderAll() {
+              T = STR[state.lang];
+              renderHeader();
+              renderNotices();
+              if (!state.data) return;
+              renderEvents(); renderPeople(); renderClubs();
+            }
+
+            function showTab(name) {
+              state.tab = name;
+              ["events", "people", "clubs"].forEach(function (t) {
+                $("tab-" + t).setAttribute("aria-selected", String(t === name));
+                $("view-" + t).hidden = t !== name;
+              });
+            }
+
+            function setLang(lang, remember) {
+              state.lang = lang === "en" ? "en" : "th";
+              if (remember) { try { localStorage.setItem("lang", state.lang); } catch (e) { /* private mode: the choice just isn't kept */ } }
+              renderAll();
+            }
+            function firstLang() {
+              var m = /[?&]lang=(th|en)\b/.exec(location.search);
+              if (m) return m[1];
+              try { var saved = localStorage.getItem("lang"); if (saved === "th" || saved === "en") return saved; } catch (e) { /* ignore */ }
+              return "th";
+            }
+
+            ["events", "people", "clubs"].forEach(function (t) {
+              $("tab-" + t).addEventListener("click", function () { showTab(t); });
+            });
+            $("lang-th").addEventListener("click", function () { setLang("th", true); });
+            $("lang-en").addEventListener("click", function () { setLang("en", true); });
+            $("only-open").addEventListener("change", function (e) { state.onlyOpen = e.target.checked; if (state.data) renderEvents(); });
+            $("only-ours").addEventListener("change", function (e) { state.onlyOurs = e.target.checked; if (state.data) renderEvents(); });
+            $("club-search").addEventListener("input", function (e) { state.clubQuery = e.target.value; if (state.data) renderClubs(); });
+
+            state.today = bangkokDay(new Date());
+            setLang(firstLang(), false);
+
+            fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+              .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+              .then(function (data) { state.data = data; renderAll(); })
+              .catch(function () { state.loadFailed = true; renderAll(); });
+          })();
+          </script>
+          </body>
+          </html>
+          EVENTS_BOARD_HTML_EOF
+          if [ ! -f going.txt ]; then
+          cat > going.txt <<'EVENTS_BOARD_GOING_EOF'
+          # ใครไปงานไหน
+          #
+          # พิมพ์ "เลขงาน" (ดูจากป้ายตัวเลขบนรูปของแต่ละงานในเว็บ) ตามด้วยชื่อคนที่ไป
+          # หนึ่งบรรทัดต่อหนึ่งงาน คั่นชื่อด้วยจุลภาค
+          #
+          # รูปแบบ    เลขงาน: ชื่อ, ชื่อ, ชื่อ
+          #
+          # บรรทัดที่ขึ้นต้นด้วย # เว็บจะไม่อ่าน
+          # กด Commit changes แล้วรอ 1-2 นาที เว็บจะอัปเดตเอง
+
+          EVENTS_BOARD_GOING_EOF
+          fi
+          if [ ! -f extra-events.txt ]; then
+          cat > extra-events.txt <<'EVENTS_BOARD_EXTRA_EOF'
+          # งานที่เพิ่มเอง (งานที่เว็บดึงมาให้อัตโนมัติไม่ได้)
+          #
+          # หนึ่งบรรทัดต่อหนึ่งงาน คั่นด้วยขีดตั้ง |
+          #
+          # รูปแบบ    วันที่ | ชื่องาน | สถานที่ | ลิงก์สมัคร
+          #
+          # วันที่พิมพ์ได้ทั้ง 2027-01-18 และ 18/1/2570
+          # สถานที่กับลิงก์เว้นว่างได้
+          # บรรทัดที่ขึ้นต้นด้วย # เว็บจะไม่อ่าน
+
+          EVENTS_BOARD_EXTRA_EOF
+          fi
+          if [ ! -f clubs.txt ]; then
+          cat > clubs.txt <<'EVENTS_BOARD_CLUBS_EOF'
+          # คลับและชุมชน (มาจากไฟล์ App project 2027 ชีต Community Database)
+          #
+          # หนึ่งบรรทัดต่อหนึ่งคลับ คั่นด้วยขีดตั้ง | ช่องไหนไม่มีให้เว้นว่าง
+          #
+          # รูปแบบ    ชื่อ | หมวด | กิจกรรม | เว็บไซต์ | Instagram | Facebook | ลิงก์อ้างอิง
+          #
+          # บรรทัดที่ขึ้นต้นด้วย # เว็บจะไม่อ่าน
+
+          Aura Wellness Club | Wellness & Lifestyle | Wellness Festival, Puppy Yoga, Social Sports |  |  |  | https://thailandfestival.org/en/events/719a13fd-e5e1-4fae-b63d-93d0ccb8eede
+          Be Fit Club | Wellness & Lifestyle | HIIT, Pilates, Sculpt, Mindset |  | https://www.instagram.com/befitclubth/ |  |
+          FullHouse Wellness Club | Wellness & Lifestyle | Pilates, Sound Healing, Lifestyle |  |  |  | https://wellmedbangkok.com/events/fullhouse-wellness-club/
+          Gatherground | Wellness & Lifestyle | Pilates, Yoga, City Run, Sports, Workshop |  | https://www.instagram.com/gatherground.th/ |  |
+          Good Energy Club | Wellness & Lifestyle | Lifestyle, Wellness Collaboration |  |  |  | https://linktr.ee/goodenergy___club
+          Iwelty Wellness Club | Wellness & Lifestyle | Yoga, Fitness, Nutrition, Lifestyle | https://iwelty.com/ | https://www.instagram.com/iwelty.club/ |  |
+          Longevity BKK | Wellness & Lifestyle | Longevity, Running, Nutrition, Recovery | https://www.longevitybkk.com/ |  |  |
+          ORI Club | Wellness & Lifestyle | Mindful Movement, Wellness, Recovery | https://www.oristaytrue.com/pages/community |  |  |
+          SeeU Wellness Club | Wellness & Lifestyle | Running, Yoga, Pilates, Ice Bath | https://seeuapp.io/en/club |  |  |
+          417 Run Club | Running & Walking | Social Run |  | https://www.instagram.com/417runclub/ |  |
+          6AM Run Club BKK | Running & Walking | Morning Run |  | https://www.instagram.com/6am.bkk/ |  |
+          adidas Runners Bangkok | Running & Walking | Running, Strength Training |  | https://www.instagram.com/runnersbangkok/ |  |
+          Adjust Run Club | Running & Walking | Social Run |  | https://www.instagram.com/adjustrunclub/ |  |
+          Anti Run Club Bangkok | Running & Walking | Social Run, Beginner Run |  | https://www.instagram.com/antirunclub.bkk/ |  |
+          Bangkok Youth Run Club | Running & Walking | Running, Social Gathering |  | https://www.instagram.com/bangkokyouth/ |  |
+          Basic Run Club | Running & Walking | Running, Training |  |  |  | https://www.runclubbangkok.com/en/clubs/basic-run-club
+          Brew Run Club | Running & Walking | Running, Social Lifestyle |  | https://www.instagram.com/brewrunclub_/ |  |
+          Club Tempo BKK | Running & Walking | Running, Music, Wellness |  | https://www.instagram.com/clubtempo_bkk/ |  |
+          CNX-BKK Brotherhood | Running & Walking | City Run, Lifestyle |  |  |  | https://www.runclubbangkok.com/en/clubs/cnx-bkk-brotherhood
+          Cruise Control Run Club | Running & Walking | City Run, Streetwear Lifestyle |  | https://www.instagram.com/cruisecontrolrunclub/ |  |
+          Daddee Run Club | Running & Walking | Morning Run |  |  |  | https://www.runclubbangkok.com/en/clubs/daddeerunclub
+          Founders Run Club Bangkok | Running & Walking | Run, Business Networking |  |  |  | https://www.runclubbangkok.com/en/clubs/founders-run-club-bangkok
+          Friends Found Run Club | Running & Walking | Social Run, Beginner Run |  | https://www.instagram.com/friendsfound/ |  |
+          Gluteus Max Bread | Running & Walking | Running, Coffee |  |  |  | https://www.runclubbangkok.com/en/clubs/gluteus-max-bread
+          Kimchi Pakchi Running Club | Running & Walking | Korean–Thai Social Run |  |  |  | https://www.runclubbangkok.com/en/clubs/kimchi-pakchi-running-club
+          lululemon Run Club Bangkok | Running & Walking | Brand Community Run |  |  |  | https://www.runclubbangkok.com/en/clubs/lululemon-run-club-bangkok
+          Lumpini Running Club | Running & Walking | Park Run |  |  |  | https://www.runclubbangkok.com/en/clubs/lumpini-running-club
+          Meep Meep Run Club | Running & Walking | Social Run, Coffee Gathering |  | https://www.instagram.com/meepmeeprunclub/ |  |
+          Mellow Sundae Social | Running & Walking | Lifestyle Run |  |  |  | https://www.runclubbangkok.com/en/clubs/mellow-sundae
+          Milesup Run Club | Running & Walking | Night Run, City Run |  |  |  | https://www.runclubbangkok.com/en/clubs/milesup-run-club
+          MONO Run Club | Running & Walking | Social Run, Easy Run |  |  |  | https://www.runclubbangkok.com/en/clubs/mono-run-club
+          Monster Run BKK | Running & Walking | City Run, Brand Event |  |  |  | https://www.runclubbangkok.com/en/clubs/monster-run-bkk
+          Mori Run Club BKK | Running & Walking | Running, Brand Collaboration |  |  |  | https://www.runclubbangkok.com/en/clubs/mori-run-club-bkk
+          NEVERRUN | Running & Walking | City Run, Themed Events |  | https://www.instagram.com/never_run/ |  |
+          Octane Run Club | Running & Walking | Running Community | https://octanerunclub.com/ |  |  |
+          Rolling Run Club | Running & Walking | Running, Music, Lifestyle |  |  |  | https://www.runclubbangkok.com/en/clubs/rolling-run-club
+          Run Club Thammasat Rangsit | Running & Walking | Social Run |  |  |  | https://www.runclubbangkok.com/en/clubs/run-club-thammasat-rangsit
+          Run Now Fab Later Crew | Running & Walking | Running, Fashion, Trail Run |  | https://www.instagram.com/runnowfablater/ |  |
+          Run Ruan Ruan | Running & Walking | Social Run |  |  |  | https://www.runclubbangkok.com/en/clubs/run-ruan-ruan
+          Sabai Run Club | Running & Walking | Social Run, City Run | https://www.sabairunclub.com/ | https://www.instagram.com/sabairunclub.bkk/ |  |
+          SarDine Run Club | Running & Walking | City Run, Café Collaboration |  | https://www.instagram.com/sardinerunclub/ |  |
+          Seuxphen Running Team | Running & Walking | Running, Training |  |  |  | https://www.runclubbangkok.com/en/clubs/seuxphen-running-team
+          SLOWROADZ Active Club | Running & Walking | Social Run, Music |  | https://www.instagram.com/slowroadz/ |  |
+          Soi420 Running Club | Running & Walking | Social Run, Recovery |  |  |  | https://www.runclubbangkok.com/en/clubs/soi420-bkk
+          Theory of Momentum | Running & Walking | Beginner Run |  |  |  | https://www.runclubbangkok.com/en/clubs/theory-of-momentum
+          theWHOLESOME Run Club | Running & Walking | Run, Jog, Walk |  |  |  | https://www.thecommonsbkk.com/whats-on
+          Ugly Running Training Club | Running & Walking | Running, Fashion, Lifestyle |  | https://www.instagram.com/ugly_running_training_club/ |  |
+          Wang Run Club | Running & Walking | Recreational Run |  |  |  | https://www.runclubbangkok.com/en/clubs/wang-run-club
+          Adherence Studio | Pilates & Barre | Pilates, Recovery, Music, Social |  |  |  | https://luma.com/rhvy4ag8
+          B Flow Pilates | Pilates & Barre | Pilates, Mindful Movement | https://www.bflowpilates.com/en | https://www.instagram.com/bflow.pilates/ |  |
+          DRIP Pilates & Wellness Club | Pilates & Barre | Pilates, Wellness |  | https://www.instagram.com/drip.pilatesclub/ |  |
+          Flew and Flow BKK | Pilates & Barre | Pilates |  |  |  | https://page.line.me/358igxcm
+          FORMALAB by Bebe | Pilates & Barre | Pilates, Barre, Fitness | https://www.formalabbangkok.com/ | https://www.instagram.com/formalab_th/ |  |
+          Limber Studio | Pilates & Barre | Mobility, Pilates, Calisthenics |  | https://www.instagram.com/limberstudio/ |  |
+          Pilates Thailand Community | Pilates & Barre | Pilates, Festival, Workshop |  | https://www.instagram.com/pilatesthailand/ |  |
+          Solari Studio | Pilates & Barre | Pilates, Wellness |  |  |  | https://linktr.ee/solaristudio
+          Stretch Studio | Pilates & Barre | Pilates, Yoga |  |  |  | https://linktr.ee/stretchstudio.pilates
+          The Pilates Club BKK | Pilates & Barre | Pilates |  | https://www.instagram.com/thepilatesclub.bkk/ |  |
+          YPS – Your Pilates Sister | Pilates & Barre | Outdoor Mat Pilates, Women's Wellness |  | https://www.instagram.com/ypspilatesclub.bkk/ |  |
+          Bangkok Shambhala Meditation Group | Yoga & Mindfulness | Meditation, Mindfulness | https://bangkok.shambhala.info/ |  |  |
+          BLISS & BEAT | Yoga & Mindfulness | Sound Bath, Music, Emotional Wellness |  |  |  | https://luma.com/discover/bangkok/wellness
+          Blissme Yoga Club | Yoga & Mindfulness | Outdoor Yoga, Mindfulness | https://www.blissmeyogaclub.com/ | https://www.instagram.com/blissmeyogaclub/ |  |
+          Brew Yoga Thailand | Yoga & Mindfulness | Yoga Event, Lifestyle, Wellness Party |  | https://www.instagram.com/brewyoga_thailand/ | https://www.facebook.com/brewyogaTH/ |
+          Friends Who Meditate (a little bit) | Yoga & Mindfulness | Walking Meditation, Mindfulness |  |  |  | https://www.meetup.com/th-th/friends-who-meditate-a-little-bit/
+          House of OM Bangkok | Yoga & Mindfulness | Yoga, Meditation, Sound Healing | https://houseofom.com/bangkok/ | https://www.instagram.com/houseofom.bangkok/ |  |
+          Isora Wellness | Yoga & Mindfulness | Yoga, Pilates, Sound Healing | https://www.isorawellness.com/ | https://www.instagram.com/isorawellness/ |  |
+          One Yoga Bangkok | Yoga & Mindfulness | Yoga, Meditation, Wellness Workshop |  | https://www.instagram.com/oneyogabangkok/ |  |
+          Pragya Yog School | Yoga & Mindfulness | Yoga, Movement Workshop |  |  |  | https://luma.com/discover/bangkok/wellness
+          Soul Healing House | Yoga & Mindfulness | Sound Healing, Nature Wellness | https://soulhealinghouse.com/ |  |  |
+          Spandana @ Ari | Yoga & Mindfulness | Meditation, Somatic Movement, Sound Healing |  |  |  | https://www.meetup.com/spandana-ari/
+          Suan Mokkh Bangkok | Yoga & Mindfulness | Meditation, Mindful Living | https://main.bia.or.th/ |  |  |
+          The Green Room Bangkok | Yoga & Mindfulness | Yoga, Sound Bath, Breathwork | https://thegreenroomyoga.com/ | https://www.instagram.com/thegreenroombangkok/ |  |
+          theWHOLESOME Tai Chi Club | Yoga & Mindfulness | Tai Chi, Mindful Movement |  |  |  | https://thecommonsbkk.com/thonglor/whats-on/the-wholesome-tai-chi-club-2026
+          Wilder Training Club | Fitness & Training | HIIT, Functional Training, Running | https://www.wilder.co/blogs/events | https://www.instagram.com/wildertrainingclub/ |  |
+          Breath Inspired | Recovery & Longevity | Breathwork, Ice Bath, Sauna | https://www.breathinspired.com/ |  |  |
+          Decode Wellness | Recovery & Longevity | Recovery, Longevity, Biohacking | https://decodewellness.asia/ | https://www.instagram.com/decodewellness_asia/ |  |
+          DIP Onsen | Recovery & Longevity | Ice Bath, Onsen, Social Wellness | https://www.diponsen.com/ |  |  |
+          Rechill Urban Wellness | Recovery & Longevity | Ice Bath, Sauna, Recovery | https://www.rechill.co/ |  |  |
+          Soak Social Wellness | Recovery & Longevity | Social Wellness, Recovery | https://www.soakthailand.com/ |  |  |
+          Solar Life | Recovery & Longevity | Ice Bath, Breathwork, Ecstatic Dance |  |  |  | https://www.meetup.com/solarlife/
+          The Ice Bath Club | Recovery & Longevity | Ice Bath, Social Sauna | https://www.theicebathclubs.com/thailand |  |  |
+          BicycleBOYS Bangkok | Cycling | City Ride, Coffee Ride |  | https://www.instagram.com/bicycleboys.bangkok/ |  |
+          Enjoy the Sun Team | Cycling | Cycling, Fashion, Lifestyle |  | https://www.instagram.com/enjoy.the.sun.team/ |  |
+          Lava Cycling Club | Cycling | Bikepacking, Adventure |  | https://www.instagram.com/lavacyclingclub/ |  |
+          My Legs Are Gears (MLAG) | Cycling | Night Ride, Urban Cycling |  | https://www.instagram.com/mlagbkk/ |  |
+          NTJ TEAM | Cycling | City Ride, Night Ride, Cycling Culture |  | https://www.instagram.com/ntj__team/ |  |
+          ROUGH CLUB | Cycling | Social Ride, Café — Salaya |  | https://www.instagram.com/rough.club/ |  |
+          SALT STAINS | Cycling | Cycling, Music, Lifestyle — Bang Saen |  | https://www.instagram.com/salt.stains/ |  |
+          APL Club | Racket Sports | Pickleball |  |  |  | https://reclub.co/clubs/@apl-club-all-pickleball-lover-club
+          Arise Pickleball Club | Racket Sports | Pickleball |  |  |  | https://reclub.co/clubs/@arisepickleball
+          Bangkok Padel Community | Racket Sports | Padel | https://www.bangkokpadelcommunity.com/ |  |  |
+          Bangkok Padel Socials | Racket Sports | Padel |  | https://www.instagram.com/bangkokpadelsocials/ |  |
+          Bel Club 22 | Racket Sports | Social Padel | https://belclub22.com/ |  |  |
+          Club 1740 | Racket Sports | Tennis |  |  |  | https://reclub.co/clubs/@1740
+          Dink a Lot Club | Racket Sports | Pickleball |  |  |  | https://reclub.co/clubs/@dinkalot
+          Pick A Court | Racket Sports | Pickleball |  |  |  | https://discover.reclub.co/thailand/club/pick-a-court
+          PVSC Bangkok | Racket Sports | Social Pickleball |  |  |  | https://discover.reclub.co/thailand/club/pvsc-bkk
+          Sabai Sabai Pickleball Club | Racket Sports | Pickleball |  | https://www.instagram.com/sabaisabaipickleballclub/ |  |
+          Siam Pickleball Social Club | Racket Sports | Pickleball |  |  |  | https://reclub.co/clubs/@spspickleballth
+          Sterling Sport & Wellness | Racket Sports | Pickleball, Tennis, Padel |  | https://www.instagram.com/sterling.bkk/ |  |
+          TG Pickleball Club and Friends | Racket Sports | Pickleball, Padel |  |  |  | https://discover.reclub.co/thailand/club/tg-pickleball-club-and-friends
+          The North Court & Social | Racket Sports | Tennis |  |  |  | https://reclub.co/clubs/@thenorthcourt
+          WASABI | Racket Sports | Padel |  |  |  | https://reclub.co/clubs/@wasabi
+          ACT Acrobatics | Dance & Movement | Acroyoga, Handstand, Movement Festival | https://actacrobatics.com/ |  |  |
+          Bangkok Bachata Gang | Dance & Movement | Bachata, Salsa, Kizomba | https://bangkokbachata.com/ |  |  |
+          Bangkok Ecstatic Dance Community | Dance & Movement | Free Movement, Mindful Dance |  |  |  | https://bangkokpeopleclub.com/ecstatic-dance-bangkok
+          Bangkok Swing | Dance & Movement | Swing Dance, Social Dance | https://bangkokswing.com/ |  |  |
+          Flow Movement Studio | Dance & Movement | Dance, Pilates, Trampoline | https://flowmovement.co.th/ |  |  |
+          The Hop Bangkok | Dance & Movement | Swing Dance, Music | https://www.thehopbkk.com/ |  |  |
+          Bangkok Bouldering | Outdoor & Adventure | Indoor Climbing |  |  |  | https://www.meetup.com/th-th/bangkok-bouldering/
+          Bangkok Explorer's Club | Outdoor & Adventure | Walking, Birdwatching, Hiking |  |  |  | https://www.meetup.com/th-th/bangkok-explorers-club/
+          Bangkok Hikers & Trekkers | Outdoor & Adventure | Urban Walk, Hiking |  |  |  | https://bangkokpeopleclub.com/hikers-trekkers-bangkok
+          Bangkok Hiking and Outdoor | Outdoor & Adventure | Hiking, Trekking |  |  |  | https://www.meetup.com/bangkok-hiking-meetup/
+          Bangkok Outdoor Lovers | Outdoor & Adventure | Hiking, Cycling, Camping |  |  |  | https://www.meetup.com/bangkok-outdoor-lovers-meetup-group/
+          blake. girls | Women's Community | Women's Fitness, City Run, Recovery |  |  |  | https://luma.com/mum5r0nt
+          femi | Women's Community | Women's Wellness, Mindfulness |  |  |  | https://luma.com/51ezg2a4
+          Lucky Girls Club | Women's Community | Women's Lifestyle, Pilates, Social Wellness |  |  |  | https://luma.com/rhvy4ag8
+          RE.SET Health & Fitness | Women's Community | Women's Fitness, Running, Wellness |  |  |  | https://www.meetup.com/re-set-health-fitness-bangkok/
+          SABAI Wellness Community | Women's Community | Women's Wellness, Pilates, Retreat | https://sabaiwellnessclub.com/ | https://www.instagram.com/sabaiwellnesscommunity/ |  |
+          Shenergy Club | Women's Community | Women's Wellness, Movement, Sharing Circle |  |  |  | https://www.gyms1.com/TH/Bangkok/1016953998159058/CTRL-Pilates-and-Body-Control-Studio
+          SlowSpice Wellness Club | Women's Community | Women's Wellness, Self-care, Lifestyle |  |  |  | https://linktr.ee/slowspice
+          Soluna Circle | Women's Community | Women's Community, Personal Growth |  |  |  | https://www.meetup.com/th-th/soluna-circle/
+          Thai'd Together | Women's Community | Women's Social Community |  |  |  | https://www.meetup.com/th-th/thaid-together/
+          Bangkok Handstand Festival | Wellness Festivals | Movement Festival | https://actacrobatics.com/bhf2026/ |  |  |
+          Dusit Well-Fest | Wellness Festivals | Hotel Wellness Festival | https://www.dusit.com/well-fest/ |  |  |
+          Rhythm & Reset | Wellness Festivals | Fitness, Recovery, DJ |  |  |  | https://oazis.app/en/event/rhythm-reset
+          Sawasdee Cup | Wellness Festivals | Running, Outdoor Pilates, Ice Bath, Music |  |  |  | https://www.timeout.com/bangkok/things-to-do/run-stretch-take-an-ice-bath-and-rave-at-sawasdee-cups-wildest-wellness-festival
+          Sensory of Lanna | Wellness Festivals | Thai Wellness, Cultural Experience |  |  |  | https://www.discoverythailand.com/events-sensory-of-lanna
+          The Peninsula Wellness Festival | Wellness Festivals | Luxury Wellness Festival | https://www.peninsula.com/en/bangkok/the-wellness-festival |  |  |
+          EVENTS_BOARD_CLUBS_EOF
+          fi
+
+      - name: Build the site
+        run: python3 scripts/build.py
+
+      - name: Save the data and the name lists in the repo
+        run: |
+          git config user.name "events-board-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add going.txt extra-events.txt clubs.txt data/events.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update events data"
+            git push || (git pull --rebase && git push)
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+      - name: Report a source that could not be read
+        run: |
+          if [ -f .source-failed ]; then
+            echo "::error::Could not read: $(cat .source-failed). The site is showing the last good data."
+            exit 1
+          fi
