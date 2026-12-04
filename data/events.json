@@ -48,6 +48,7 @@
   "eventpass:6b091e273cd09cd96a37ff62": 22,
   "eventpass:6b0e3e7a5bc1c8ca0ba80fad": 50,
   "eventpass:6b0e751b5bc1c8ca0baaa250": 60,
+  "eventpass:6b0eabd85bc1c8ca0bad07f3": 69,
   "iwelty:0ed6de11-958c-4dbb-9d5f-893e5ec2a8fc": 5,
   "iwelty:2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0": 18,
   "iwelty:4b8fa4fb-0a17-411c-829e-f11c9941afae": 11,
@@ -63,6 +64,7 @@
   "iwelty:ae6017b3-c6e7-44ce-8343-601346e853b3": 10,
   "iwelty:b9b6c4cd-c12c-4b1f-b53b-6e8c89c71136": 6,
   "iwelty:c2e88e9b-dc52-4d5b-b7e5-7586dd3702e8": 14,
+  "iwelty:c7b89afc-5111-404c-9a56-1c4151dee2a1": 68,
   "iwelty:d5729db8-ea8a-42f6-8179-51a3430696d6": 3,
   "iwelty:d95110b3-a1f0-4589-944b-c8181b5fd1a2": 13,
   "iwelty:f57c7343-1f58-4695-8db0-394bb3b9db7f": 8,
@@ -610,7 +612,7 @@
    "reg_start": "2026-12-03",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 48,
+   "spots_left": 45,
    "start_time": "16:00",
    "title": "RAAC -Pickle Society Club",
    "url": "https://iwelty.com/events/fbaa0098-4476-4343-9a04-bbe25e40237a"
@@ -766,7 +768,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 4,
+   "spots_left": 2,
    "start_time": "13:00",
    "title": "CLASS - Tennis Intermediate",
    "url": "https://iwelty.com/events/a2929f3a-1d04-4965-af05-e3390f6da8f3"
@@ -848,6 +850,32 @@
    "start_time": "17:00",
    "title": "SERIOUSNOTE.BKK CHRISTMAS EDITION",
    "url": "https://ticket.eventpass.co/event-detail/SERIOUSNOTE-BKK-CHRISTMAS-EDITION"
+  },
+  {
+   "capacity": 200,
+   "category": "PARTNER",
+   "code": 68,
+   "date": "2026-12-20",
+   "description": "A parking-lot run and fun mission with your team and compete to win the cup.",
+   "end_date": "",
+   "end_time": "09:00",
+   "first_seen": "2026-12-04T18:46:23.343759+07:00",
+   "going": [],
+   "gone": false,
+   "id": "iwelty:c7b89afc-5111-404c-9a56-1c4151dee2a1",
+   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/c7b89afc-5111-404c-9a56-1c4151dee2a1/cover-1796365759103-ztwtwz.jpg",
+   "kind": "wellness",
+   "location": "The Mall Lifestore Bangkae",
+   "price": "ฟรี",
+   "price_from": false,
+   "reg_end": "2026-12-20",
+   "reg_start": "2026-12-13",
+   "sale": "",
+   "source": "iwelty",
+   "spots_left": 200,
+   "start_time": "06:30",
+   "title": "The Mall Lifestore: Move Club - Christmas Cub",
+   "url": "https://iwelty.com/events/c7b89afc-5111-404c-9a56-1c4151dee2a1"
   },
   {
    "capacity": 10,
@@ -1121,7 +1149,7 @@
    "going": [],
    "gone": false,
    "id": "iwelty:615b5d78-9c08-46a3-934c-66b84d67f7e7",
-   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/615b5d78-9c08-46a3-934c-66b84d67f7e7/cover-1796107888889-y070zn.jpg",
+   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/615b5d78-9c08-46a3-934c-66b84d67f7e7/cover-1796375211457-4j07sq.jpg",
    "kind": "class",
    "location": "TTNN Tennis Court",
    "price": "฿500",
@@ -1130,7 +1158,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 9,
+   "spots_left": 8,
    "start_time": "13:00",
    "title": "CLASS - Tennis Intermediate",
    "url": "https://iwelty.com/events/615b5d78-9c08-46a3-934c-66b84d67f7e7"
@@ -1561,7 +1589,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6ab4e43da04ae038b450cfec",
    "image": "https://ticket-asset.eventpass.co/production/files/1796204176518--650x850px1.webp",
    "kind": "other",
@@ -1576,6 +1604,32 @@
    "start_time": "17:00",
    "title": "บ้านนอก ริมเขา มิวสิค แคมป์",
    "url": "https://ticket.eventpass.co/event-detail/Bannok-Rimkhao"
+  },
+  {
+   "capacity": null,
+   "category": "",
+   "code": 69,
+   "date": "2027-02-06",
+   "description": "",
+   "end_date": "",
+   "end_time": "",
+   "first_seen": "2026-12-04T18:46:23.343759+07:00",
+   "going": [],
+   "gone": false,
+   "id": "eventpass:6b0eabd85bc1c8ca0bad07f3",
+   "image": "https://ticket-asset.eventpass.co/production/files/1796204073002--650x850px1.webp",
+   "kind": "other",
+   "location": "บ้านนอก ณ มอตะเคียน อุดรธานี",
+   "price": "฿690",
+   "price_from": true,
+   "reg_end": "",
+   "reg_start": "",
+   "sale": "open",
+   "source": "eventpass",
+   "spots_left": null,
+   "start_time": "17:00",
+   "title": "บ้านนอก ริมเขา มิวสิค แคมป์",
+   "url": "https://ticket.eventpass.co/event-detail/Bannok-Rimkhao-Music"
   },
   {
    "capacity": null,
@@ -1812,8 +1866,48 @@
    "url": "https://ticket.eventpass.co/event-detail/Phrae-Phuean-Kan"
   }
  ],
- "next_code": 68,
+ "next_code": 70,
  "posts": [
+  {
+   "category": "อาหาร",
+   "id": "eventpass:w1PLWl",
+   "published": "2026-12-04 18:40",
+   "source": "eventpass",
+   "title": "“MERAI THAILAND 2026” เทศกาลรวมผู้ผลิตไทย จัดใหญ่ 6 โซนกิจกรรมใจกลางสุขุมวิท เข้าฟรี! | 10 - 13 ธ.ค. 69 ที่ ชั้น G, Emsphere",
+   "url": "https://www.eventpass.co/th/event/%E2%80%9Cmerai-thailand-2026%E2%80%9D-%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%81%E0%B8%B2%E0%B8%A5%E0%B8%A3%E0%B8%A7%E0%B8%A1%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B9%84%E0%B8%97%E0%B8%A2-%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88-6-%E0%B9%82%E0%B8%8B%E0%B8%99%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B9%83%E0%B8%88%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%B8%E0%B8%A1%E0%B8%A7%E0%B8%B4%E0%B8%97-%E0%B9%80%E0%B8%82%E0%B9%89/w1PLWl"
+  },
+  {
+   "category": "แฟชั่น",
+   "id": "eventpass:NBqaSq",
+   "published": "2026-12-04 18:00",
+   "source": "eventpass",
+   "title": "ส่องลุคสดใส MABELZ PiXXiE พรีเซ็นเตอร์ของแว่นตา PERCY อย่างเป็นทางการ",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%AA%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A5%E0%B8%B8%E0%B8%84%E0%B8%AA%E0%B8%94%E0%B9%83%E0%B8%AA-mabelz-pixxie-%E0%B8%9E%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%8B%E0%B9%87%E0%B8%99%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B9%81%E0%B8%A7%E0%B9%88%E0%B8%99%E0%B8%95%E0%B8%B2-percy-%E0%B8%AD%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3/NBqaSq"
+  },
+  {
+   "category": "งานสินค้าลดราคา",
+   "id": "eventpass:0Ug7me",
+   "published": "2026-12-04 17:00",
+   "source": "eventpass",
+   "title": "HONDA โปรเฮ้ย! ตกใจหมดมาซื้อรถเค้าเลย กับข้อเสนอสุดคุ้มส่งท้ายปีเพียบที่บูธฮอนด้า ตั้งแต่วันที่ 3 – 13 ธ.ค. 69",
+   "url": "https://www.eventpass.co/th/event/honda-%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%80%E0%B8%AE%E0%B9%89%E0%B8%A2%21-%E0%B8%95%E0%B8%81%E0%B9%83%E0%B8%88%E0%B8%AB%E0%B8%A1%E0%B8%94%E0%B8%A1%E0%B8%B2%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%A3%E0%B8%96%E0%B9%80%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B9%80%E0%B8%A5%E0%B8%A2-%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B9%80%E0%B8%AA%E0%B8%99%E0%B8%AD%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%84%E0%B8%B8%E0%B9%89%E0%B8%A1%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%9B%E0%B8%B5%E0%B9%80%E0%B8%9E%E0%B8%B5%E0%B8%A2%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9A%E0%B8%B9%E0%B8%98%E0%B8%AE%E0%B8%AD%E0%B8%99%E0%B8%94%E0%B9%89/0Ug7me"
+  },
+  {
+   "category": "งานแสดงสินค้าและนิทรรศการ",
+   "id": "eventpass:GrR6uB",
+   "published": "2026-12-04 16:00",
+   "source": "eventpass",
+   "title": "5 วันเท่านั้น! “GIT SYNERGEMs Jewelry Market 2026” ขนทัพเครื่องประดับไทยจัดโปรใหญ่ ลดสูงสุด 70% ทั้งงาน! | 9 - 13 ธ.ค. 69 ที่ Living Hall ชั้น 3 สยามพารากอน",
+   "url": "https://www.eventpass.co/th/event/5-%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B9%80%E0%B8%97%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%B1%E0%B9%89%E0%B8%99%21-%E2%80%9Cgit-synergems-jewelry-market-2026%E2%80%9D-%E0%B8%82%E0%B8%99%E0%B8%97%E0%B8%B1%E0%B8%9E%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%82%E0%B8%9B%E0%B8%A3%E0%B9%83%E0%B8%AB/GrR6uB"
+  },
+  {
+   "category": "อาหาร",
+   "id": "eventpass:BkwUdx",
+   "published": "2026-12-04 12:20",
+   "source": "eventpass",
+   "title": "ยกร้านอร่อยมาเสิร์ฟถึงบางแค ที่งาน THE MALL LIFESTORE GOODIES FEST💗",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AD%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%A2%E0%B8%A1%E0%B8%B2%E0%B9%80%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B8%96%E0%B8%B6%E0%B8%87%E0%B8%9A%E0%B8%B2%E0%B8%87%E0%B9%81%E0%B8%84-%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%87%E0%B8%B2%E0%B8%99-the-mall-lifestore-goodies-fest%F0%9F%92%97/BkwUdx"
+  },
   {
    "category": "งานแสดงสินค้าและนิทรรศการ",
    "id": "eventpass:dSVUxG",
@@ -2137,26 +2231,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-04T10:27:44.175183+07:00",
+   "checked_at": "2026-12-04T18:46:23.343759+07:00",
    "count": 47,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-04T10:27:44.175183+07:00",
+   "ok_at": "2026-12-04T18:46:23.343759+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-04T10:27:44.175183+07:00",
-   "count": 19,
+   "checked_at": "2026-12-04T18:46:23.343759+07:00",
+   "count": 20,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-04T10:27:44.175183+07:00",
+   "ok_at": "2026-12-04T18:46:23.343759+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
