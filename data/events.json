@@ -1795,7 +1795,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6b06a66c3b5a69e9333f2b3c",
    "image": "https://ticket-asset.eventpass.co/production/files/1795597388865-1795353300549-image.webp",
    "kind": "other",
@@ -2137,26 +2137,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-03T21:04:47.989828+07:00",
-   "count": 48,
+   "checked_at": "2026-12-04T10:27:44.175183+07:00",
+   "count": 47,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-03T21:04:47.989828+07:00",
+   "ok_at": "2026-12-04T10:27:44.175183+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-03T21:04:47.989828+07:00",
+   "checked_at": "2026-12-04T10:27:44.175183+07:00",
    "count": 19,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-03T21:04:47.989828+07:00",
+   "ok_at": "2026-12-04T10:27:44.175183+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
