@@ -341,7 +341,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6ad84285cbb00b8a82a0acf5",
    "image": "https://eventpassinsight-bucket.s3.ap-southeast-1.amazonaws.com/production/files/1796298543666-1792642096343-S__87973949.webp",
    "kind": "other",
@@ -367,7 +367,7 @@
    "end_time": "22:00",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6b091e273cd09cd96a37ff62",
    "image": "https://eventpassinsight-bucket.s3.ap-southeast-1.amazonaws.com/production/files/1796298644526-1795759900511-NEXTMATCH--vs-.webp",
    "kind": "other",
@@ -393,7 +393,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6ac74a77f0df2e99bf627bd2",
    "image": "https://ticket-asset.eventpass.co/production/files/1791448256928-20261008-153035.webp",
    "kind": "other",
@@ -898,7 +898,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 10,
+   "spots_left": 9,
    "start_time": "12:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/836a9029-e98d-49f7-a0c6-0c9aa8039782"
@@ -1158,7 +1158,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 8,
+   "spots_left": 7,
    "start_time": "13:00",
    "title": "CLASS - Tennis Intermediate",
    "url": "https://iwelty.com/events/615b5d78-9c08-46a3-934c-66b84d67f7e7"
@@ -1869,6 +1869,30 @@
  "next_code": 70,
  "posts": [
   {
+   "category": "งานแสดงสินค้าและนิทรรศการ",
+   "id": "eventpass:Ldvenc",
+   "published": "2026-12-04 22:00",
+   "source": "eventpass",
+   "title": "“THE COLLECTIVE CHRISTMAS” จัดใหญ่ตลาดคริสต์มาสสุดครีเอทีฟ รวม Botanical Market, Lifestyle & Car Community จัดเต็ม 5 วัน! | 3–7 ธ.ค. 69 ที่ GATE G, CENTRAL VILLAGE OUTLET",
+   "url": "https://www.eventpass.co/th/event/%E2%80%9Cthe-collective-christmas%E2%80%9D-%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%84%E0%B8%A3%E0%B8%B4%E0%B8%AA%E0%B8%95%E0%B9%8C%E0%B8%A1%E0%B8%B2%E0%B8%AA%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%84%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%AD%E0%B8%97%E0%B8%B5%E0%B8%9F-%E0%B8%A3%E0%B8%A7%E0%B8%A1-botanical-market%2C/Ldvenc"
+  },
+  {
+   "category": "ไนท์ไลฟ์",
+   "id": "eventpass:fHHFop",
+   "published": "2026-12-04 21:20",
+   "source": "eventpass",
+   "title": "กลับมาแล้ว “TINDER หมูกะเทอ” ชวนคนโสด คนเหงา เปิดเตาปิ้งหมูหารัก | 7 - 20 ธ.ค. 69 นี้ ที่ บรรทัดทอง",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%81%E0%B8%A5%E0%B8%B1%E0%B8%9A%E0%B8%A1%E0%B8%B2%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7-%E2%80%9Ctinder-%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B8%81%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%AD%E2%80%9D-%E0%B8%8A%E0%B8%A7%E0%B8%99%E0%B8%84%E0%B8%99%E0%B9%82%E0%B8%AA%E0%B8%94-%E0%B8%84%E0%B8%99%E0%B9%80%E0%B8%AB%E0%B8%87%E0%B8%B2-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%95%E0%B8%B2%E0%B8%9B%E0%B8%B4%E0%B9%89%E0%B8%87%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%B1%E0%B8%81-7---20-%E0%B8%98.%E0%B8%84.-69-/fHHFop"
+  },
+  {
+   "category": "กิจกรรม",
+   "id": "eventpass:j1W6LH",
+   "published": "2026-12-04 20:00",
+   "source": "eventpass",
+   "title": "ททท. เปิดแคมเปญ “UNSEEN Luxperience” รวม 60 ประสบการณ์ 5 มิติเสน่ห์เที่ยวเมืองไทย พร้อมส่งเพลง “ตราตรึง” จาก JEFF SATUR - PALMY สู่มุมที่ไม่เคยเห็น!",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%97%E0%B8%97%E0%B8%97.-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%81%E0%B8%84%E0%B8%A1%E0%B9%80%E0%B8%9B%E0%B8%8D-%E2%80%9Cunseen-luxperience%E2%80%9D-%E0%B8%A3%E0%B8%A7%E0%B8%A1-60-%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C-5-%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%B4%E0%B9%80%E0%B8%AA%E0%B8%99%E0%B9%88%E0%B8%AB%E0%B9%8C%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B9%84%E0%B8%97/j1W6LH"
+  },
+  {
    "category": "อาหาร",
    "id": "eventpass:w1PLWl",
    "published": "2026-12-04 18:40",
@@ -2231,26 +2255,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-04T18:46:23.343759+07:00",
-   "count": 47,
+   "checked_at": "2026-12-05T09:46:56.421859+07:00",
+   "count": 44,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-04T18:46:23.343759+07:00",
+   "ok_at": "2026-12-05T09:46:56.421859+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-04T18:46:23.343759+07:00",
+   "checked_at": "2026-12-05T09:46:56.421859+07:00",
    "count": 20,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-04T18:46:23.343759+07:00",
+   "ok_at": "2026-12-05T09:46:56.421859+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
