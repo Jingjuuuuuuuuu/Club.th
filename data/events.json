@@ -1080,7 +1080,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 10,
+   "spots_left": 9,
    "start_time": "09:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0"
@@ -1849,7 +1849,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": true,
+   "gone": false,
    "id": "eventpass:6b06a66c3b5a69e9333f2b3c",
    "image": "https://ticket-asset.eventpass.co/production/files/1795597388865-1795353300549-image.webp",
    "kind": "other",
@@ -1868,6 +1868,30 @@
  ],
  "next_code": 70,
  "posts": [
+  {
+   "category": "กิจกรรม",
+   "id": "eventpass:YDMnPX",
+   "published": "2026-12-05 13:20",
+   "source": "eventpass",
+   "title": "เปิดเส้นทางเที่ยวอุดรธานีแบบจัดเต็ม! “TRAIN เที่ยวไทยสบายกว่าที่คิด” ชวนเที่ยวบ้านเชียง ชมมหกรรมพืชสวนโลก และทะเลบัวแดง กับรถไฟไทย ห้ามพลาด!",
+   "url": "https://www.eventpass.co/th/event/%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%80%E0%B8%AA%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7%E0%B8%AD%E0%B8%B8%E0%B8%94%E0%B8%A3%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1%21-%E2%80%9Ctrain-%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%AA%E0%B8%9A%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%84%E0%B8%B4%E0%B8%94%E2%80%9D-%E0%B8%8A%E0%B8%A7%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7%E0%B8%9A%E0%B9%89/YDMnPX"
+  },
+  {
+   "category": "สุขภาพ",
+   "id": "eventpass:VHZKos",
+   "published": "2026-12-05 11:00",
+   "source": "eventpass",
+   "title": "ชวนไปวิ่งที่งาน Healing Race Festival by Amazing Thailand พร้อมดูคอนเสิร์ตฟรี ที่เพชรบูรณ์ 11 - 13 ธ.ค. 69",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%8A%E0%B8%A7%E0%B8%99%E0%B9%84%E0%B8%9B%E0%B8%A7%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%87%E0%B8%B2%E0%B8%99-healing-race-festival-by-amazing-thailand-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%94%E0%B8%B9%E0%B8%84%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%9F%E0%B8%A3%E0%B8%B5-%E0%B8%97%E0%B8%B5/VHZKos"
+  },
+  {
+   "category": "งานแสดงสินค้าและนิทรรศการ",
+   "id": "eventpass:MhZohB",
+   "published": "2026-12-05 10:00",
+   "source": "eventpass",
+   "title": "พาส่องกองทัพ Audi ไลน์อัปสุดโหด พร้อมไอเทม F1 ที่แฟนมอเตอร์สปอร์ตต้องมาเช็กอิน!",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%9E%E0%B8%B2%E0%B8%AA%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B1%E0%B8%9E-audi-%E0%B9%84%E0%B8%A5%E0%B8%99%E0%B9%8C%E0%B8%AD%E0%B8%B1%E0%B8%9B%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B9%82%E0%B8%AB%E0%B8%94-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B9%84%E0%B8%AD%E0%B9%80%E0%B8%97%E0%B8%A1-f1-%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%81%E0%B8%9F%E0%B8%99%E0%B8%A1%E0%B8%AD%E0%B9%80%E0%B8%95%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%AA%E0%B8%9B%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%95%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%B2%E0%B9%80%E0%B8%8A%E0%B9%87%E0%B8%81%E0%B8%AD%E0%B8%B4%E0%B8%99%21/MhZohB"
+  },
   {
    "category": "งานแสดงสินค้าและนิทรรศการ",
    "id": "eventpass:Ldvenc",
@@ -2255,26 +2279,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-05T09:46:56.421859+07:00",
-   "count": 44,
+   "checked_at": "2026-12-05T18:40:06.538839+07:00",
+   "count": 45,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-05T09:46:56.421859+07:00",
+   "ok_at": "2026-12-05T18:40:06.538839+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-05T09:46:56.421859+07:00",
+   "checked_at": "2026-12-05T18:40:06.538839+07:00",
    "count": 20,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-05T09:46:56.421859+07:00",
+   "ok_at": "2026-12-05T18:40:06.538839+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
