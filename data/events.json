@@ -430,7 +430,7 @@
    "reg_start": "2026-11-30",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 1,
+   "spots_left": 0,
    "start_time": "06:00",
    "title": "CITY RUN & WELLNESS CHOICE",
    "url": "https://iwelty.com/events/7900a6bf-9373-40f6-90e8-cfdd194da946"
@@ -497,7 +497,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6a7009abfe080cbc16636b11",
    "image": "https://ticket-asset.eventpass.co/production/files/1792553012808-Eventpass1040x1300px_20261021_091422_0000-2mb.webp",
    "kind": "other",
@@ -612,7 +612,7 @@
    "reg_start": "2026-12-03",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 45,
+   "spots_left": 44,
    "start_time": "16:00",
    "title": "RAAC -Pickle Society Club",
    "url": "https://iwelty.com/events/fbaa0098-4476-4343-9a04-bbe25e40237a"
@@ -768,7 +768,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 2,
+   "spots_left": 1,
    "start_time": "13:00",
    "title": "CLASS - Tennis Intermediate",
    "url": "https://iwelty.com/events/a2929f3a-1d04-4965-af05-e3390f6da8f3"
@@ -2279,26 +2279,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-06T09:40:18.965928+07:00",
-   "count": 44,
+   "checked_at": "2026-12-06T18:37:59.597979+07:00",
+   "count": 43,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-06T09:40:18.965928+07:00",
+   "ok_at": "2026-12-06T18:37:59.597979+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-06T09:40:18.965928+07:00",
+   "checked_at": "2026-12-06T18:37:59.597979+07:00",
    "count": 20,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-06T09:40:18.965928+07:00",
+   "ok_at": "2026-12-06T18:37:59.597979+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
