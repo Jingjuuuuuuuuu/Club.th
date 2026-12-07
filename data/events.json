@@ -315,7 +315,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6aebfb2c6766070252d6c52d",
    "image": "https://eventpassinsight-bucket.s3.ap-southeast-1.amazonaws.com/production/files/1796298588102-1793925607755-IMG_0815.webp",
    "kind": "other",
@@ -1158,7 +1158,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 7,
+   "spots_left": 5,
    "start_time": "13:00",
    "title": "CLASS - Tennis Intermediate",
    "url": "https://iwelty.com/events/615b5d78-9c08-46a3-934c-66b84d67f7e7"
@@ -2279,26 +2279,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-06T18:37:59.597979+07:00",
-   "count": 43,
+   "checked_at": "2026-12-07T09:45:42.985630+07:00",
+   "count": 42,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-06T18:37:59.597979+07:00",
+   "ok_at": "2026-12-07T09:45:42.985630+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-06T18:37:59.597979+07:00",
+   "checked_at": "2026-12-07T09:45:42.985630+07:00",
    "count": 20,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-06T18:37:59.597979+07:00",
+   "ok_at": "2026-12-07T09:45:42.985630+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
