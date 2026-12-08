@@ -612,7 +612,7 @@
    "reg_start": "2026-12-03",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 43,
+   "spots_left": 38,
    "start_time": "16:00",
    "title": "RAAC -Pickle Society Club",
    "url": "https://iwelty.com/events/fbaa0098-4476-4343-9a04-bbe25e40237a"
@@ -2279,26 +2279,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-07T18:43:24.270660+07:00",
+   "checked_at": "2026-12-08T09:44:38.561853+07:00",
    "count": 42,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-07T18:43:24.270660+07:00",
+   "ok_at": "2026-12-08T09:44:38.561853+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-07T18:43:24.270660+07:00",
+   "checked_at": "2026-12-08T09:44:38.561853+07:00",
    "count": 20,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-07T18:43:24.270660+07:00",
+   "ok_at": "2026-12-08T09:44:38.561853+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
