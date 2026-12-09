@@ -72,6 +72,7 @@
   "iwelty:c7b89afc-5111-404c-9a56-1c4151dee2a1": 68,
   "iwelty:d5729db8-ea8a-42f6-8179-51a3430696d6": 3,
   "iwelty:d95110b3-a1f0-4589-944b-c8181b5fd1a2": 13,
+  "iwelty:e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb": 75,
   "iwelty:f57c7343-1f58-4695-8db0-394bb3b9db7f": 8,
   "iwelty:fbaa0098-4476-4343-9a04-bbe25e40237a": 12
  },
@@ -591,7 +592,7 @@
    "reg_start": "2026-12-02",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 33,
+   "spots_left": 29,
    "start_time": "07:00",
    "title": "PROTEN X IWELTY PLAYGROUND : PADEL SOCIETY",
    "url": "https://iwelty.com/events/4b8fa4fb-0a17-411c-829e-f11c9941afae"
@@ -903,7 +904,7 @@
    "reg_start": "2026-12-08",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 30,
+   "spots_left": 0,
    "start_time": "17:00",
    "title": "INTEL X BANANA : NEON PLAYGROUND",
    "url": "https://iwelty.com/events/a27a979e-b5a8-41b3-943b-40efac7e660f"
@@ -933,6 +934,32 @@
    "start_time": "17:00",
    "title": "SERIOUSNOTE.BKK CHRISTMAS EDITION",
    "url": "https://ticket.eventpass.co/event-detail/SERIOUSNOTE-BKK-CHRISTMAS-EDITION"
+  },
+  {
+   "capacity": 35,
+   "category": "HEALIDAY",
+   "code": 75,
+   "date": "2026-12-20",
+   "description": "A morning community Pilates session by the Chao Phraya River designed to relieve office syndrome and refresh your body.",
+   "end_date": "",
+   "end_time": "09:00",
+   "first_seen": "2026-12-09T09:53:20.117391+07:00",
+   "going": [],
+   "gone": false,
+   "id": "iwelty:e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb",
+   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb/cover-1796734327260-1uk53q.jpg",
+   "kind": "wellness",
+   "location": "The O2 bangkok (Sport&wellness Complex)",
+   "price": "฿150",
+   "price_from": false,
+   "reg_end": "2026-12-20",
+   "reg_start": "2026-12-11",
+   "sale": "",
+   "source": "iwelty",
+   "spots_left": 35,
+   "start_time": "06:00",
+   "title": "PILATES CLUB - Hourglass Shape Pilates with Kru Yim",
+   "url": "https://iwelty.com/events/e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb"
   },
   {
    "capacity": 200,
@@ -998,7 +1025,7 @@
    "going": [],
    "gone": false,
    "id": "iwelty:31e8ed31-be1c-4a30-be0b-d2a7d899b2bb",
-   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/31e8ed31-be1c-4a30-be0b-d2a7d899b2bb/cover-1796727732661-i1w9rt.jpg",
+   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/31e8ed31-be1c-4a30-be0b-d2a7d899b2bb/cover-1796734528794-kn0bp6.jpg",
    "kind": "wellness",
    "location": "Tonic Ekkamai",
    "price": "ฟรี",
@@ -2001,7 +2028,7 @@
    "url": "https://ticket.eventpass.co/event-detail/Phrae-Phuean-Kan"
   }
  ],
- "next_code": 75,
+ "next_code": 76,
  "posts": [
   {
    "category": "คอนเสิร์ต",
@@ -2438,26 +2465,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-08T18:45:56.656739+07:00",
+   "checked_at": "2026-12-09T09:53:20.117391+07:00",
    "count": 43,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-08T18:45:56.656739+07:00",
+   "ok_at": "2026-12-09T09:53:20.117391+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-08T18:45:56.656739+07:00",
-   "count": 23,
+   "checked_at": "2026-12-09T09:53:20.117391+07:00",
+   "count": 24,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-08T18:45:56.656739+07:00",
+   "ok_at": "2026-12-09T09:53:20.117391+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
