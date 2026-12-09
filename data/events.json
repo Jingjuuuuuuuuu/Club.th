@@ -51,6 +51,7 @@
   "eventpass:6b0eaa2b5bc1c8ca0bacf793": 74,
   "eventpass:6b0eabd85bc1c8ca0bad07f3": 69,
   "eventpass:6b178ef598471573a69ec8bb": 70,
+  "eventpass:6b18cad00b506c6fc4c7094a": 76,
   "iwelty:0ed6de11-958c-4dbb-9d5f-893e5ec2a8fc": 5,
   "iwelty:2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0": 18,
   "iwelty:31e8ed31-be1c-4a30-be0b-d2a7d899b2bb": 73,
@@ -1874,6 +1875,32 @@
   {
    "capacity": null,
    "category": "",
+   "code": 76,
+   "date": "2027-02-25",
+   "description": "",
+   "end_date": "",
+   "end_time": "",
+   "first_seen": "2026-12-09T19:18:37.077819+07:00",
+   "going": [],
+   "gone": false,
+   "id": "eventpass:6b18cad00b506c6fc4c7094a",
+   "image": "https://ticket-asset.eventpass.co/production/files/1796786659175-1796572052326-image.webp",
+   "kind": "other",
+   "location": "หอประชุมองค์การบริหารส่วนจังหวัดตราด",
+   "price": "฿200",
+   "price_from": true,
+   "reg_end": "",
+   "reg_start": "",
+   "sale": "open",
+   "source": "eventpass",
+   "spots_left": null,
+   "start_time": "16:00",
+   "title": "Harmony for Hope เล่นเพื่อน้อง ร้องเพื่อเพียงหลวง",
+   "url": "https://ticket.eventpass.co/event-detail/HARMONY-FOR-HOPE"
+  },
+  {
+   "capacity": null,
+   "category": "",
    "code": 63,
    "date": "2027-03-13",
    "description": "",
@@ -2028,8 +2055,24 @@
    "url": "https://ticket.eventpass.co/event-detail/Phrae-Phuean-Kan"
   }
  ],
- "next_code": 76,
+ "next_code": 77,
  "posts": [
+  {
+   "category": "งานแสดงสินค้าและนิทรรศการ",
+   "id": "eventpass:nDxIoR",
+   "published": "2026-12-09 17:40",
+   "source": "eventpass",
+   "title": "🎄✨ ตลาดคริสต์มาสที่ไวป์ดีที่สุดตอนนี้ขอยกให้ One Bangkok เลย! 🎅🏻🎁",
+   "url": "https://www.eventpass.co/th/event/%F0%9F%8E%84%E2%9C%A8-%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%84%E0%B8%A3%E0%B8%B4%E0%B8%AA%E0%B8%95%E0%B9%8C%E0%B8%A1%E0%B8%B2%E0%B8%AA%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%84%E0%B8%A7%E0%B8%9B%E0%B9%8C%E0%B8%94%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B8%82%E0%B8%AD%E0%B8%A2%E0%B8%81%E0%B9%83%E0%B8%AB%E0%B9%89-one-bangkok-%E0%B9%80%E0%B8%A5%E0%B8%A2%21-%F0%9F%8E%85%F0%9F%8F%BB%F0%9F%8E%81/nDxIoR"
+  },
+  {
+   "category": "อาหาร",
+   "id": "eventpass:BEDyVK",
+   "published": "2026-12-09 16:00",
+   "source": "eventpass",
+   "title": "“คาร์เนชัน ทักทั่วไทย ครั้งที่ 2” เสิร์ฟเมนูน้ำชงเด็ดทั่วภาค อร่อยครบ 19 บาททุกเมนู! พร้อมจัดเต็มกิจกรรมแจกของสุดพิเศษเพียบ!",
+   "url": "https://www.eventpass.co/th/event/%E2%80%9C%E0%B8%84%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%99%E0%B8%8A%E0%B8%B1%E0%B8%99-%E0%B8%97%E0%B8%B1%E0%B8%81%E0%B8%97%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B9%84%E0%B8%97%E0%B8%A2-%E0%B8%84%E0%B8%A3%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%97%E0%B8%B5%E0%B9%88-2%E2%80%9D-%E0%B9%80%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B9%8C%E0%B8%9F%E0%B9%80%E0%B8%A1%E0%B8%99%E0%B8%B9%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%8A%E0%B8%87%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%94%E0%B8%97%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%A0%E0%B8%B2%E0%B8%84-%E0%B8%AD%E0%B8%A3%E0%B9%88%E0%B8%AD%E0%B8%A2%E0%B8%84%E0%B8%A3%E0%B8%9A-19-%E0%B8%9A%E0%B8%B2%E0%B8%97%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B9%80/BEDyVK"
+  },
   {
    "category": "คอนเสิร์ต",
    "id": "eventpass:VJxEZO",
@@ -2465,26 +2508,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-09T09:53:20.117391+07:00",
-   "count": 43,
+   "checked_at": "2026-12-09T19:18:37.077819+07:00",
+   "count": 44,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-09T09:53:20.117391+07:00",
+   "ok_at": "2026-12-09T19:18:37.077819+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-09T09:53:20.117391+07:00",
+   "checked_at": "2026-12-09T19:18:37.077819+07:00",
    "count": 24,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-09T09:53:20.117391+07:00",
+   "ok_at": "2026-12-09T19:18:37.077819+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
