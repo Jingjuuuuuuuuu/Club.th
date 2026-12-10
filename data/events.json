@@ -556,7 +556,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6ad5ccd4d45cba4da6765f44",
    "image": "https://eventpassinsight-bucket.s3.ap-southeast-1.amazonaws.com/production/files/1796298529766-1792396897584-firstpagebanner650x850px_0-200kb.webp",
    "kind": "other",
@@ -593,7 +593,7 @@
    "reg_start": "2026-12-02",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 29,
+   "spots_left": 28,
    "start_time": "07:00",
    "title": "PROTEN X IWELTY PLAYGROUND : PADEL SOCIETY",
    "url": "https://iwelty.com/events/4b8fa4fb-0a17-411c-829e-f11c9941afae"
@@ -723,7 +723,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 10,
+   "spots_left": 9,
    "start_time": "13:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/c2e88e9b-dc52-4d5b-b7e5-7586dd3702e8"
@@ -775,7 +775,7 @@
    "reg_start": "2026-12-09",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 15,
+   "spots_left": 14,
    "start_time": "06:30",
    "title": "ACTIVE AQUA",
    "url": "https://iwelty.com/events/7cd6b632-507d-4757-8108-cb3057ef50ce"
@@ -792,7 +792,7 @@
    "going": [],
    "gone": false,
    "id": "iwelty:41384064-71ad-43d2-ad23-f5f9b3b634ec",
-   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/41384064-71ad-43d2-ad23-f5f9b3b634ec/cover-1796714139448-yy5no3.jpg",
+   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/41384064-71ad-43d2-ad23-f5f9b3b634ec/cover-1796872848821-b78v6g.jpg",
    "kind": "wellness",
    "location": "NEXTOPIA",
    "price": "฿150",
@@ -1009,7 +1009,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 9,
+   "spots_left": 8,
    "start_time": "12:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/836a9029-e98d-49f7-a0c6-0c9aa8039782"
@@ -1295,7 +1295,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 5,
+   "spots_left": 4,
    "start_time": "13:00",
    "title": "CLASS - Tennis Intermediate",
    "url": "https://iwelty.com/events/615b5d78-9c08-46a3-934c-66b84d67f7e7"
@@ -2508,26 +2508,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-09T19:18:37.077819+07:00",
-   "count": 44,
+   "checked_at": "2026-12-10T10:25:59.286533+07:00",
+   "count": 43,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-09T19:18:37.077819+07:00",
+   "ok_at": "2026-12-10T10:25:59.286533+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-09T19:18:37.077819+07:00",
+   "checked_at": "2026-12-10T10:25:59.286533+07:00",
    "count": 24,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-09T19:18:37.077819+07:00",
+   "ok_at": "2026-12-10T10:25:59.286533+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
