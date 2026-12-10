@@ -530,7 +530,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6ae950846766070252c74aa5",
    "image": "https://ticket-asset.eventpass.co/production/files/1793677751122-650x800.webp",
    "kind": "other",
@@ -593,7 +593,7 @@
    "reg_start": "2026-12-02",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 28,
+   "spots_left": 27,
    "start_time": "07:00",
    "title": "PROTEN X IWELTY PLAYGROUND : PADEL SOCIETY",
    "url": "https://iwelty.com/events/4b8fa4fb-0a17-411c-829e-f11c9941afae"
@@ -619,7 +619,7 @@
    "reg_start": "2026-12-03",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 32,
+   "spots_left": 31,
    "start_time": "16:00",
    "title": "RAAC -Pickle Society Club",
    "url": "https://iwelty.com/events/fbaa0098-4476-4343-9a04-bbe25e40237a"
@@ -801,7 +801,7 @@
    "reg_start": "2026-12-10",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 30,
+   "spots_left": 24,
    "start_time": "10:00",
    "title": "WORK LIFE FLOW - The Flow Shift (Shedding 2026, Shaping 2027)",
    "url": "https://iwelty.com/events/41384064-71ad-43d2-ad23-f5f9b3b634ec"
@@ -948,7 +948,7 @@
    "going": [],
    "gone": false,
    "id": "iwelty:e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb",
-   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb/cover-1796734327260-1uk53q.jpg",
+   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb/cover-1796901207334-eld9s2.jpg",
    "kind": "wellness",
    "location": "The O2 bangkok (Sport&wellness Complex)",
    "price": "฿150",
@@ -985,7 +985,7 @@
    "source": "iwelty",
    "spots_left": 200,
    "start_time": "06:30",
-   "title": "The Mall Lifestore: Move Club - Christmas Cub",
+   "title": "The Mall Lifestore: Move Club - CHRISTMAS CUP",
    "url": "https://iwelty.com/events/c7b89afc-5111-404c-9a56-1c4151dee2a1"
   },
   {
@@ -1295,7 +1295,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 4,
+   "spots_left": 3,
    "start_time": "13:00",
    "title": "CLASS - Tennis Intermediate",
    "url": "https://iwelty.com/events/615b5d78-9c08-46a3-934c-66b84d67f7e7"
@@ -2059,6 +2059,14 @@
  "posts": [
   {
    "category": "งานแสดงสินค้าและนิทรรศการ",
+   "id": "eventpass:QFkdBs",
+   "published": "2026-12-10 11:00",
+   "source": "eventpass",
+   "title": "🩷 สัมผัสคันจริงได้ที่บูธ GEELY งาน Motor Expo 2026 คันจริงสวยมากโดนตกแน่!",
+   "url": "https://www.eventpass.co/th/event/%F0%9F%A9%B7-%E0%B8%AA%E0%B8%B1%E0%B8%A1%E0%B8%9C%E0%B8%B1%E0%B8%AA%E0%B8%84%E0%B8%B1%E0%B8%99%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9A%E0%B8%B9%E0%B8%98-geely-%E0%B8%87%E0%B8%B2%E0%B8%99-motor-expo-2026-%E0%B8%84%E0%B8%B1%E0%B8%99%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%87%E0%B8%AA%E0%B8%A7%E0%B8%A2%E0%B8%A1%E0%B8%B2%E0%B8%81%E0%B9%82%E0%B8%94%E0%B8%99%E0%B8%95%E0%B8%81%E0%B9%81%E0%B8%99%E0%B9%88%21/QFkdBs"
+  },
+  {
+   "category": "งานแสดงสินค้าและนิทรรศการ",
    "id": "eventpass:nDxIoR",
    "published": "2026-12-09 17:40",
    "source": "eventpass",
@@ -2508,26 +2516,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-10T10:25:59.286533+07:00",
-   "count": 43,
+   "checked_at": "2026-12-10T19:22:14.431018+07:00",
+   "count": 42,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-10T10:25:59.286533+07:00",
+   "ok_at": "2026-12-10T19:22:14.431018+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-10T10:25:59.286533+07:00",
+   "checked_at": "2026-12-10T19:22:14.431018+07:00",
    "count": 24,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-10T10:25:59.286533+07:00",
+   "ok_at": "2026-12-10T19:22:14.431018+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
