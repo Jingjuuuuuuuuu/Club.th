@@ -51,7 +51,9 @@
   "eventpass:6b0eaa2b5bc1c8ca0bacf793": 74,
   "eventpass:6b0eabd85bc1c8ca0bad07f3": 69,
   "eventpass:6b178ef598471573a69ec8bb": 70,
+  "eventpass:6b17e76e0b506c6fc4c19547": 78,
   "eventpass:6b18cad00b506c6fc4c7094a": 76,
+  "eventpass:6b1b762d19d3b04c2b130b9d": 77,
   "iwelty:0ed6de11-958c-4dbb-9d5f-893e5ec2a8fc": 5,
   "iwelty:2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0": 18,
   "iwelty:31e8ed31-be1c-4a30-be0b-d2a7d899b2bb": 73,
@@ -593,7 +595,7 @@
    "reg_start": "2026-12-02",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 27,
+   "spots_left": 26,
    "start_time": "07:00",
    "title": "PROTEN X IWELTY PLAYGROUND : PADEL SOCIETY",
    "url": "https://iwelty.com/events/4b8fa4fb-0a17-411c-829e-f11c9941afae"
@@ -619,7 +621,7 @@
    "reg_start": "2026-12-03",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 31,
+   "spots_left": 30,
    "start_time": "16:00",
    "title": "RAAC -Pickle Society Club",
    "url": "https://iwelty.com/events/fbaa0098-4476-4343-9a04-bbe25e40237a"
@@ -755,6 +757,32 @@
    "url": "https://ticket.eventpass.co/event-detail/MUSIC-JUNGLE-8-SONGS-OF-LEGENDS"
   },
   {
+   "capacity": null,
+   "category": "",
+   "code": 77,
+   "date": "2026-12-17",
+   "description": "",
+   "end_date": "",
+   "end_time": "15:30",
+   "first_seen": "2026-12-11T19:09:25.416289+07:00",
+   "going": [],
+   "gone": false,
+   "id": "eventpass:6b1b762d19d3b04c2b130b9d",
+   "image": "https://ticket-asset.eventpass.co/production/files/1796966722920-S__15712262_0.webp",
+   "kind": "other",
+   "location": "มหาวิทยาลัยรังสิต กรุงเทพมหานคร",
+   "price": "ฟรี",
+   "price_from": false,
+   "reg_end": "",
+   "reg_start": "",
+   "sale": "open",
+   "source": "eventpass",
+   "spots_left": null,
+   "start_time": "14:00",
+   "title": "Miscellaneous",
+   "url": "https://ticket.eventpass.co/event-detail/Miscellaneous"
+  },
+  {
    "capacity": 15,
    "category": "SPECIAL",
    "code": 15,
@@ -801,7 +829,7 @@
    "reg_start": "2026-12-10",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 13,
+   "spots_left": 11,
    "start_time": "10:00",
    "title": "WORK LIFE FLOW - The Flow Shift (Shedding 2026, Shaping 2027)",
    "url": "https://iwelty.com/events/41384064-71ad-43d2-ad23-f5f9b3b634ec"
@@ -905,7 +933,7 @@
    "reg_start": "2026-12-08",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 1,
+   "spots_left": 0,
    "start_time": "17:00",
    "title": "INTEL X BANANA : NEON PLAYGROUND",
    "url": "https://iwelty.com/events/a27a979e-b5a8-41b3-943b-40efac7e660f"
@@ -957,7 +985,7 @@
    "reg_start": "2026-12-11",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 35,
+   "spots_left": 33,
    "start_time": "06:00",
    "title": "PILATES CLUB - Hourglass Shape Pilates with Kru Yim",
    "url": "https://iwelty.com/events/e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb"
@@ -1295,7 +1323,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 3,
+   "spots_left": 2,
    "start_time": "13:00",
    "title": "CLASS - Tennis Intermediate",
    "url": "https://iwelty.com/events/615b5d78-9c08-46a3-934c-66b84d67f7e7"
@@ -1429,6 +1457,32 @@
    "start_time": "17:00",
    "title": "NAKHON SAWAN COUNTDOWN 2027",
    "url": "https://ticket.eventpass.co/event-detail/NAKHON-SAWAN-COUNTDOWN"
+  },
+  {
+   "capacity": null,
+   "category": "",
+   "code": 78,
+   "date": "2026-12-30",
+   "description": "",
+   "end_date": "",
+   "end_time": "",
+   "first_seen": "2026-12-11T19:09:25.416289+07:00",
+   "going": [],
+   "gone": false,
+   "id": "eventpass:6b17e76e0b506c6fc4c19547",
+   "image": "https://ticket-asset.eventpass.co/production/files/1796811184198-______650x850px.webp",
+   "kind": "other",
+   "location": "KM8 CAMP สุพรรณบุรี",
+   "price": "฿350",
+   "price_from": true,
+   "reg_end": "",
+   "reg_start": "",
+   "sale": "",
+   "source": "eventpass",
+   "spots_left": null,
+   "start_time": "15:00",
+   "title": "Rockมอมมันส์",
+   "url": "https://ticket.eventpass.co/event-detail/Rock-MOMMAM"
   },
   {
    "capacity": null,
@@ -2055,8 +2109,16 @@
    "url": "https://ticket.eventpass.co/event-detail/Phrae-Phuean-Kan"
   }
  ],
- "next_code": 77,
+ "next_code": 79,
  "posts": [
+  {
+   "category": "กิจกรรม",
+   "id": "eventpass:4aB1m5",
+   "published": "2026-12-11 13:40",
+   "source": "eventpass",
+   "title": "งานเดียวครบเครื่องมาก! เทศกาลที่รวมกิจกรรมฮีลใจ ดูคอนเสิร์ตฟรี ในบรรยากาศหาดทรายขาว สุพรรณบุรี ตั้งแต่ 15-17 ม.ค. 70",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7%E0%B8%84%E0%B8%A3%E0%B8%9A%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%A1%E0%B8%B2%E0%B8%81%21-%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%81%E0%B8%B2%E0%B8%A5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A3%E0%B8%A7%E0%B8%A1%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%AE%E0%B8%B5%E0%B8%A5%E0%B9%83%E0%B8%88-%E0%B8%94%E0%B8%B9%E0%B8%84%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B9%8C%E0%B8%95%E0%B8%9F%E0%B8%A3%E0%B8%B5-%E0%B9%83%E0%B8%99%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%B2%E0%B8%A8%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B8%A3%E0%B8%B2%E0%B8%A2/4aB1m5"
+  },
   {
    "category": "งานแสดงสินค้าและนิทรรศการ",
    "id": "eventpass:QFkdBs",
@@ -2516,26 +2578,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-11T10:21:48.320776+07:00",
-   "count": 42,
+   "checked_at": "2026-12-11T19:09:25.416289+07:00",
+   "count": 44,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-11T10:21:48.320776+07:00",
+   "ok_at": "2026-12-11T19:09:25.416289+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-11T10:21:48.320776+07:00",
+   "checked_at": "2026-12-11T19:09:25.416289+07:00",
    "count": 24,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-11T10:21:48.320776+07:00",
+   "ok_at": "2026-12-11T19:09:25.416289+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
