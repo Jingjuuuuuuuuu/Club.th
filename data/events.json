@@ -723,7 +723,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 9,
+   "spots_left": 8,
    "start_time": "13:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/c2e88e9b-dc52-4d5b-b7e5-7586dd3702e8"
@@ -801,7 +801,7 @@
    "reg_start": "2026-12-10",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 24,
+   "spots_left": 13,
    "start_time": "10:00",
    "title": "WORK LIFE FLOW - The Flow Shift (Shedding 2026, Shaping 2027)",
    "url": "https://iwelty.com/events/41384064-71ad-43d2-ad23-f5f9b3b634ec"
@@ -905,7 +905,7 @@
    "reg_start": "2026-12-08",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 0,
+   "spots_left": 1,
    "start_time": "17:00",
    "title": "INTEL X BANANA : NEON PLAYGROUND",
    "url": "https://iwelty.com/events/a27a979e-b5a8-41b3-943b-40efac7e660f"
@@ -2516,26 +2516,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-10T19:22:14.431018+07:00",
+   "checked_at": "2026-12-11T10:21:48.320776+07:00",
    "count": 42,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-10T19:22:14.431018+07:00",
+   "ok_at": "2026-12-11T10:21:48.320776+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-10T19:22:14.431018+07:00",
+   "checked_at": "2026-12-11T10:21:48.320776+07:00",
    "count": 24,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-10T19:22:14.431018+07:00",
+   "ok_at": "2026-12-11T10:21:48.320776+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
