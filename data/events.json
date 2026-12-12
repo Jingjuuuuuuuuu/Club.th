@@ -621,7 +621,7 @@
    "reg_start": "2026-12-03",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 30,
+   "spots_left": 28,
    "start_time": "16:00",
    "title": "RAAC -Pickle Society Club",
    "url": "https://iwelty.com/events/fbaa0098-4476-4343-9a04-bbe25e40237a"
@@ -636,7 +636,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6af28e7f2db851189b9c34a7",
    "image": "https://ticket-asset.eventpass.co/production/files/1794281148693-1794020657661-image.webp",
    "kind": "other",
@@ -829,7 +829,7 @@
    "reg_start": "2026-12-10",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 11,
+   "spots_left": 8,
    "start_time": "10:00",
    "title": "WORK LIFE FLOW - The Flow Shift (Shedding 2026, Shaping 2027)",
    "url": "https://iwelty.com/events/41384064-71ad-43d2-ad23-f5f9b3b634ec"
@@ -985,7 +985,7 @@
    "reg_start": "2026-12-11",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 33,
+   "spots_left": 23,
    "start_time": "06:00",
    "title": "PILATES CLUB - Hourglass Shape Pilates with Kru Yim",
    "url": "https://iwelty.com/events/e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb"
@@ -1008,7 +1008,7 @@
    "price": "ฟรี",
    "price_from": false,
    "reg_end": "2026-12-20",
-   "reg_start": "2026-12-13",
+   "reg_start": "2026-12-14",
    "sale": "",
    "source": "iwelty",
    "spots_left": 200,
@@ -1477,7 +1477,7 @@
    "price_from": true,
    "reg_end": "",
    "reg_start": "",
-   "sale": "",
+   "sale": "open",
    "source": "eventpass",
    "spots_left": null,
    "start_time": "15:00",
@@ -2112,6 +2112,14 @@
  "next_code": 79,
  "posts": [
   {
+   "category": "อาหาร",
+   "id": "eventpass:8OfgFK",
+   "published": "2026-12-11 19:58",
+   "source": "eventpass",
+   "title": "“MERAI THAILAND 2026” เปิดประสบการณ์ของดี ขนทัพแบรนด์ไทยทั่วประเทศ พร้อม LINE-UP ศิลปินดังและดีเจเข้าฟรี! ตลอด 4 วัน 4 คืน! | 10 - 13 ธ.ค. 69 ที่ EM Glass & EM Yard ชั้น G, Emsphere",
+   "url": "https://www.eventpass.co/th/event/%E2%80%9Cmerai-thailand-2026%E2%80%9D-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%9A%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%94%E0%B8%B5-%E0%B8%82%E0%B8%99%E0%B8%97%E0%B8%B1%E0%B8%9E%E0%B9%81%E0%B8%9A%E0%B8%A3%E0%B8%99%E0%B8%94%E0%B9%8C%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%97%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1-line-up/8OfgFK"
+  },
+  {
    "category": "กิจกรรม",
    "id": "eventpass:4aB1m5",
    "published": "2026-12-11 13:40",
@@ -2578,26 +2586,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-11T19:09:25.416289+07:00",
-   "count": 44,
+   "checked_at": "2026-12-12T10:12:15.262299+07:00",
+   "count": 43,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-11T19:09:25.416289+07:00",
+   "ok_at": "2026-12-12T10:12:15.262299+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-11T19:09:25.416289+07:00",
+   "checked_at": "2026-12-12T10:12:15.262299+07:00",
    "count": 24,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-11T19:09:25.416289+07:00",
+   "ok_at": "2026-12-12T10:12:15.262299+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
