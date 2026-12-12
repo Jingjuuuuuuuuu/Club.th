@@ -54,6 +54,7 @@
   "eventpass:6b17e76e0b506c6fc4c19547": 78,
   "eventpass:6b18cad00b506c6fc4c7094a": 76,
   "eventpass:6b1b762d19d3b04c2b130b9d": 77,
+  "eventpass:6b1b9fc10b506c6fc4db9ec9": 79,
   "iwelty:0ed6de11-958c-4dbb-9d5f-893e5ec2a8fc": 5,
   "iwelty:2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0": 18,
   "iwelty:31e8ed31-be1c-4a30-be0b-d2a7d899b2bb": 73,
@@ -621,7 +622,7 @@
    "reg_start": "2026-12-03",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 28,
+   "spots_left": 29,
    "start_time": "16:00",
    "title": "RAAC -Pickle Society Club",
    "url": "https://iwelty.com/events/fbaa0098-4476-4343-9a04-bbe25e40237a"
@@ -829,7 +830,7 @@
    "reg_start": "2026-12-10",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 8,
+   "spots_left": 6,
    "start_time": "10:00",
    "title": "WORK LIFE FLOW - The Flow Shift (Shedding 2026, Shaping 2027)",
    "url": "https://iwelty.com/events/41384064-71ad-43d2-ad23-f5f9b3b634ec"
@@ -985,7 +986,7 @@
    "reg_start": "2026-12-11",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 23,
+   "spots_left": 21,
    "start_time": "06:00",
    "title": "PILATES CLUB - Hourglass Shape Pilates with Kru Yim",
    "url": "https://iwelty.com/events/e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb"
@@ -1457,6 +1458,32 @@
    "start_time": "17:00",
    "title": "NAKHON SAWAN COUNTDOWN 2027",
    "url": "https://ticket.eventpass.co/event-detail/NAKHON-SAWAN-COUNTDOWN"
+  },
+  {
+   "capacity": null,
+   "category": "",
+   "code": 79,
+   "date": "2026-12-28",
+   "description": "",
+   "end_date": "",
+   "end_time": "21:30",
+   "first_seen": "2026-12-12T18:51:28.755856+07:00",
+   "going": [],
+   "gone": false,
+   "id": "eventpass:6b1b9fc10b506c6fc4db9ec9",
+   "image": "https://ticket-asset.eventpass.co/production/files/1796972434834-FirstPageBanner650x850.webp",
+   "kind": "other",
+   "location": "The Bottle Club เชียงใหม่",
+   "price": "฿299",
+   "price_from": true,
+   "reg_end": "",
+   "reg_start": "",
+   "sale": "",
+   "source": "eventpass",
+   "spots_left": null,
+   "start_time": "19:30",
+   "title": "ม่วนจอยปอยเล่า Bar Lecture: Rhythm of Mind",
+   "url": "https://ticket.eventpass.co/event-detail/RHYTHM-OF-MIND"
   },
   {
    "capacity": null,
@@ -2109,7 +2136,7 @@
    "url": "https://ticket.eventpass.co/event-detail/Phrae-Phuean-Kan"
   }
  ],
- "next_code": 79,
+ "next_code": 80,
  "posts": [
   {
    "category": "อาหาร",
@@ -2586,26 +2613,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-12T10:12:15.262299+07:00",
-   "count": 43,
+   "checked_at": "2026-12-12T18:51:28.755856+07:00",
+   "count": 44,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-12T10:12:15.262299+07:00",
+   "ok_at": "2026-12-12T18:51:28.755856+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-12T10:12:15.262299+07:00",
+   "checked_at": "2026-12-12T18:51:28.755856+07:00",
    "count": 24,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-12T10:12:15.262299+07:00",
+   "ok_at": "2026-12-12T18:51:28.755856+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
