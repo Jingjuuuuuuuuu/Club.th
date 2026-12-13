@@ -663,7 +663,7 @@
    "end_time": "",
    "first_seen": "2026-12-08T18:45:56.656739+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6b178ef598471573a69ec8bb",
    "image": "https://ticket-asset.eventpass.co/production/files/1796706217173-_650-2mb.webp",
    "kind": "other",
@@ -700,7 +700,7 @@
    "reg_start": "2026-12-03",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 8,
+   "spots_left": 7,
    "start_time": "09:00",
    "title": "CLASS - BADMINTON: Doubles Game Flow",
    "url": "https://iwelty.com/events/d95110b3-a1f0-4589-944b-c8181b5fd1a2"
@@ -726,7 +726,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 8,
+   "spots_left": 7,
    "start_time": "13:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/c2e88e9b-dc52-4d5b-b7e5-7586dd3702e8"
@@ -986,7 +986,7 @@
    "reg_start": "2026-12-11",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 21,
+   "spots_left": 20,
    "start_time": "06:00",
    "title": "PILATES CLUB - Hourglass Shape Pilates with Kru Yim",
    "url": "https://iwelty.com/events/e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb"
@@ -1064,7 +1064,7 @@
    "reg_start": "2026-12-12",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 35,
+   "spots_left": 0,
    "start_time": "13:30",
    "title": "STUDIO7 - LET’S GET LOUD",
    "url": "https://iwelty.com/events/31e8ed31-be1c-4a30-be0b-d2a7d899b2bb"
@@ -2613,26 +2613,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-12T18:51:28.755856+07:00",
-   "count": 44,
+   "checked_at": "2026-12-13T10:26:54.435829+07:00",
+   "count": 43,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-12T18:51:28.755856+07:00",
+   "ok_at": "2026-12-13T10:26:54.435829+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-12T18:51:28.755856+07:00",
+   "checked_at": "2026-12-13T10:26:54.435829+07:00",
    "count": 24,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-12T18:51:28.755856+07:00",
+   "ok_at": "2026-12-13T10:26:54.435829+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
