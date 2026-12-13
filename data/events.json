@@ -53,6 +53,7 @@
   "eventpass:6b178ef598471573a69ec8bb": 70,
   "eventpass:6b17e76e0b506c6fc4c19547": 78,
   "eventpass:6b18cad00b506c6fc4c7094a": 76,
+  "eventpass:6b1945ac19d3b04c2b0508d8": 80,
   "eventpass:6b1b762d19d3b04c2b130b9d": 77,
   "eventpass:6b1b9fc10b506c6fc4db9ec9": 79,
   "iwelty:0ed6de11-958c-4dbb-9d5f-893e5ec2a8fc": 5,
@@ -726,7 +727,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 7,
+   "spots_left": 5,
    "start_time": "13:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/c2e88e9b-dc52-4d5b-b7e5-7586dd3702e8"
@@ -804,7 +805,7 @@
    "reg_start": "2026-12-09",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 14,
+   "spots_left": 12,
    "start_time": "06:30",
    "title": "ACTIVE AQUA",
    "url": "https://iwelty.com/events/7cd6b632-507d-4757-8108-cb3057ef50ce"
@@ -830,7 +831,7 @@
    "reg_start": "2026-12-10",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 6,
+   "spots_left": 5,
    "start_time": "10:00",
    "title": "WORK LIFE FLOW - The Flow Shift (Shedding 2026, Shaping 2027)",
    "url": "https://iwelty.com/events/41384064-71ad-43d2-ad23-f5f9b3b634ec"
@@ -1003,13 +1004,13 @@
    "going": [],
    "gone": false,
    "id": "iwelty:c7b89afc-5111-404c-9a56-1c4151dee2a1",
-   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/c7b89afc-5111-404c-9a56-1c4151dee2a1/cover-1796365759103-ztwtwz.jpg",
+   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/c7b89afc-5111-404c-9a56-1c4151dee2a1/cover-1797149325979-kz2h4n.jpg",
    "kind": "wellness",
    "location": "The Mall Lifestore Bangkae",
    "price": "ฟรี",
    "price_from": false,
    "reg_end": "2026-12-20",
-   "reg_start": "2026-12-14",
+   "reg_start": "2026-12-13",
    "sale": "",
    "source": "iwelty",
    "spots_left": 200,
@@ -1510,6 +1511,32 @@
    "start_time": "15:00",
    "title": "Rockมอมมันส์",
    "url": "https://ticket.eventpass.co/event-detail/Rock-MOMMAM"
+  },
+  {
+   "capacity": null,
+   "category": "",
+   "code": 80,
+   "date": "2026-12-31",
+   "description": "",
+   "end_date": "",
+   "end_time": "",
+   "first_seen": "2026-12-13T18:55:01.625465+07:00",
+   "going": [],
+   "gone": false,
+   "id": "eventpass:6b1945ac19d3b04c2b0508d8",
+   "image": "https://ticket-asset.eventpass.co/production/files/1797146807535-2490thbForviptable-51-200kb.webp",
+   "kind": "other",
+   "location": "ตลาดกรีนวินเทจ รัชโยธิน กรุงเทพมหานคร",
+   "price": "฿390",
+   "price_from": true,
+   "reg_end": "",
+   "reg_start": "",
+   "sale": "open",
+   "source": "eventpass",
+   "spots_left": null,
+   "start_time": "15:00",
+   "title": "UNIQUE COUNTDOWN 2027",
+   "url": "https://ticket.eventpass.co/event-detail/UNIQUE-COUNTDOWN-2027"
   },
   {
    "capacity": null,
@@ -2136,8 +2163,16 @@
    "url": "https://ticket.eventpass.co/event-detail/Phrae-Phuean-Kan"
   }
  ],
- "next_code": 80,
+ "next_code": 81,
  "posts": [
+  {
+   "category": "สุขภาพ",
+   "id": "eventpass:H5Y7JZ",
+   "published": "2026-12-13 13:00",
+   "source": "eventpass",
+   "title": "“ดัชมิลล์” จัดใหญ่กลางสยาม เปิดตัว NENE ROYAL พร้อมอัพเกรด Dutch Mill Triple Up สูตรใหม่ จัดเต็มคูณสามคุณประโยชน์!",
+   "url": "https://www.eventpass.co/th/event/%E2%80%9C%E0%B8%94%E0%B8%B1%E0%B8%8A%E0%B8%A1%E0%B8%B4%E0%B8%A5%E0%B8%A5%E0%B9%8C%E2%80%9D-%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%A1-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%95%E0%B8%B1%E0%B8%A7-nene-royal-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%AD%E0%B8%B1%E0%B8%9E%E0%B9%80%E0%B8%81%E0%B8%A3%E0%B8%94-dutch-mill-triple-up-/H5Y7JZ"
+  },
   {
    "category": "อาหาร",
    "id": "eventpass:8OfgFK",
@@ -2613,26 +2648,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-13T10:26:54.435829+07:00",
-   "count": 43,
+   "checked_at": "2026-12-13T18:55:01.625465+07:00",
+   "count": 44,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-13T10:26:54.435829+07:00",
+   "ok_at": "2026-12-13T18:55:01.625465+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-13T10:26:54.435829+07:00",
+   "checked_at": "2026-12-13T18:55:01.625465+07:00",
    "count": 24,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-13T10:26:54.435829+07:00",
+   "ok_at": "2026-12-13T18:55:01.625465+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
