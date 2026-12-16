@@ -808,7 +808,7 @@
    "reg_start": "2026-12-09",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 10,
+   "spots_left": 7,
    "start_time": "06:30",
    "title": "ACTIVE AQUA",
    "url": "https://iwelty.com/events/7cd6b632-507d-4757-8108-cb3057ef50ce"
@@ -834,7 +834,7 @@
    "reg_start": "2026-12-10",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 2,
+   "spots_left": 1,
    "start_time": "10:00",
    "title": "WORK LIFE FLOW - The Flow Shift (Shedding 2026, Shaping 2027)",
    "url": "https://iwelty.com/events/41384064-71ad-43d2-ad23-f5f9b3b634ec"
@@ -1042,7 +1042,7 @@
    "reg_start": "2026-12-13",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 0,
+   "spots_left": 3,
    "start_time": "06:30",
    "title": "The Mall Lifestore: Move Club - CHRISTMAS CUP",
    "url": "https://iwelty.com/events/c7b89afc-5111-404c-9a56-1c4151dee2a1"
@@ -1135,7 +1135,7 @@
    "end_time": "22:30",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6ad09532b9b2065437bf881e",
    "image": "https://ticket-asset.eventpass.co/production/files/1792903033724-IMG_0567.webp",
    "kind": "other",
@@ -2247,6 +2247,14 @@
  "next_code": 84,
  "posts": [
   {
+   "category": "กีฬา",
+   "id": "eventpass:GxCr7S",
+   "published": "2026-12-15 19:20",
+   "source": "eventpass",
+   "title": "งานวิ่งรักษ์โลก ASSETWISE BEAUTY RUN 2027 พบปะนางงาม-หนุ่มหล่อ คนดัง ได้ช่วยเหลือผู้ป่วยโรคมะเร็งด้วย",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%A7%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B9%8C%E0%B9%82%E0%B8%A5%E0%B8%81-assetwise-beauty-run-2027-%E0%B8%9E%E0%B8%9A%E0%B8%9B%E0%B8%B0%E0%B8%99%E0%B8%B2%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%A1-%E0%B8%AB%E0%B8%99%E0%B8%B8%E0%B9%88%E0%B8%A1%E0%B8%AB%E0%B8%A5%E0%B9%88%E0%B8%AD-%E0%B8%84%E0%B8%99%E0%B8%94%E0%B8%B1%E0%B8%87-%E0%B9%84%E0%B8%94%E0%B9%89%E0%B8%8A%E0%B9%88%E0%B8%A7%E0%B8%A2%E0%B9%80%E0%B8%AB%E0%B8%A5%E0%B8%B7/GxCr7S"
+  },
+  {
    "category": "ศิลปะและออกแบบ",
    "id": "eventpass:rWNtip",
    "published": "2026-12-15 17:00",
@@ -2761,26 +2769,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-15T19:11:44.627499+07:00",
-   "count": 44,
+   "checked_at": "2026-12-16T09:27:16.354044+07:00",
+   "count": 43,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-15T19:11:44.627499+07:00",
+   "ok_at": "2026-12-16T09:27:16.354044+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-15T19:11:44.627499+07:00",
+   "checked_at": "2026-12-16T09:27:16.354044+07:00",
    "count": 25,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-15T19:11:44.627499+07:00",
+   "ok_at": "2026-12-16T09:27:16.354044+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
