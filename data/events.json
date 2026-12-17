@@ -719,7 +719,7 @@
    "end_time": "15:30",
    "first_seen": "2026-12-11T19:09:25.416289+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6b1b762d19d3b04c2b130b9d",
    "image": "https://ticket-asset.eventpass.co/production/files/1796966722920-S__15712262_0.webp",
    "kind": "other",
@@ -846,7 +846,7 @@
    "date": "2026-12-19",
    "description": "",
    "end_date": "",
-   "end_time": "",
+   "end_time": "02:00",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
    "gone": false,
@@ -886,7 +886,7 @@
    "reg_start": "2026-12-08",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 0,
+   "spots_left": 1,
    "start_time": "17:00",
    "title": "INTEL X BANANA : NEON PLAYGROUND",
    "url": "https://iwelty.com/events/a27a979e-b5a8-41b3-943b-40efac7e660f"
@@ -990,7 +990,7 @@
    "reg_start": "2026-12-13",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 1,
+   "spots_left": 3,
    "start_time": "06:30",
    "title": "The Mall Lifestore: Move Club - CHRISTMAS CUP",
    "url": "https://iwelty.com/events/c7b89afc-5111-404c-9a56-1c4151dee2a1"
@@ -1215,7 +1215,7 @@
    "going": [],
    "gone": false,
    "id": "iwelty:a8e1e2fd-d9ae-4d60-9a3d-a1af0d784b0a",
-   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/a8e1e2fd-d9ae-4d60-9a3d-a1af0d784b0a/cover-1797311771938-9bghbz.jpg",
+   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/a8e1e2fd-d9ae-4d60-9a3d-a1af0d784b0a/cover-1797506793293-mhgqtv.jpg",
    "kind": "run",
    "location": "องค์การตลาด ตลาดกลางผักและผลไม้ (ปากคลองตลาด)",
    "price": "ฟรี",
@@ -2195,6 +2195,22 @@
  "next_code": 84,
  "posts": [
   {
+   "category": "กิจกรรม",
+   "id": "eventpass:pfbmVb",
+   "published": "2026-12-17 18:00",
+   "source": "eventpass",
+   "title": "“YIP IN TSOI FARM” ฉลอง 100 ปี ยิบอินซอย บุกฟาร์มอัจฉริยะ เวิร์กชอปจัดเต็ม เข้าฟรี!",
+   "url": "https://www.eventpass.co/th/event/%E2%80%9Cyip-in-tsoi-farm%E2%80%9D-%E0%B8%89%E0%B8%A5%E0%B8%AD%E0%B8%87-100-%E0%B8%9B%E0%B8%B5-%E0%B8%A2%E0%B8%B4%E0%B8%9A%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%8B%E0%B8%AD%E0%B8%A2-%E0%B8%9A%E0%B8%B8%E0%B8%81%E0%B8%9F%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%A1%E0%B8%AD%E0%B8%B1%E0%B8%88%E0%B8%89%E0%B8%A3%E0%B8%B4%E0%B8%A2%E0%B8%B0-%E0%B9%80%E0%B8%A7%E0%B8%B4%E0%B8%A3%E0%B9%8C%E0%B8%81%E0%B8%8A%E0%B8%AD%E0%B8%9B%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1-%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%9F/pfbmVb"
+  },
+  {
+   "category": "กิจกรรม",
+   "id": "eventpass:jo2FCH",
+   "published": "2026-12-17 16:40",
+   "source": "eventpass",
+   "title": "“CENTRAL PATTAYA COUNTDOWN 2027” จัดใหญ่เคานต์ดาวน์ริมทะเลทั้งเดือน! พร้อมคอนเสิร์ตส่งท้ายปี รวมศิลปินดังเพียบ! | 1 - 31 ธ.ค. 69 ที่ ลาน Sunken เซ็นทรัล พัทยา",
+   "url": "https://www.eventpass.co/th/event/%E2%80%9Ccentral-pattaya-countdown-2027%E2%80%9D-%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88%E0%B9%80%E0%B8%84%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B9%8C%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%A5%E0%B8%97%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B9%80%E0%B8%94%E0%B8%B7%E0%B8%AD%E0%B8%99%21-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%84%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%AA%E0%B8%B4/jo2FCH"
+  },
+  {
    "category": "กีฬา",
    "id": "eventpass:GxCr7S",
    "published": "2026-12-15 19:20",
@@ -2717,26 +2733,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-17T14:48:47.681088+07:00",
-   "count": 43,
+   "checked_at": "2026-12-17T23:58:11.270529+07:00",
+   "count": 42,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-17T14:48:47.681088+07:00",
+   "ok_at": "2026-12-17T23:58:11.270529+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-17T14:48:47.681088+07:00",
+   "checked_at": "2026-12-17T23:58:11.270529+07:00",
    "count": 25,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-17T14:48:47.681088+07:00",
+   "ok_at": "2026-12-17T23:58:11.270529+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
