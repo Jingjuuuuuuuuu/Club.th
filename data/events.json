@@ -58,6 +58,7 @@
   "eventpass:6b1b762d19d3b04c2b130b9d": 77,
   "eventpass:6b1b9fc10b506c6fc4db9ec9": 79,
   "eventpass:6b1f67d85f24c1e686e8b490": 82,
+  "eventpass:6b23bb0cd8dcfcdd8a402252": 84,
   "iwelty:0ed6de11-958c-4dbb-9d5f-893e5ec2a8fc": 5,
   "iwelty:2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0": 18,
   "iwelty:31e8ed31-be1c-4a30-be0b-d2a7d899b2bb": 73,
@@ -756,7 +757,7 @@
    "reg_start": "2026-12-09",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 5,
+   "spots_left": 4,
    "start_time": "06:30",
    "title": "ACTIVE AQUA",
    "url": "https://iwelty.com/events/7cd6b632-507d-4757-8108-cb3057ef50ce"
@@ -886,7 +887,7 @@
    "reg_start": "2026-12-08",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 1,
+   "spots_left": 0,
    "start_time": "17:00",
    "title": "INTEL X BANANA : NEON PLAYGROUND",
    "url": "https://iwelty.com/events/a27a979e-b5a8-41b3-943b-40efac7e660f"
@@ -1098,6 +1099,32 @@
    "start_time": "18:00",
    "title": "LOSTIN PRESENTED DEPT@หาดใหญ่",
    "url": "https://ticket.eventpass.co/event-detail/LOSTIN-PRESENTED-DEPT"
+  },
+  {
+   "capacity": null,
+   "category": "",
+   "code": 84,
+   "date": "2026-12-22",
+   "description": "",
+   "end_date": "",
+   "end_time": "22:00",
+   "first_seen": "2026-12-18T14:17:21.869336+07:00",
+   "going": [],
+   "gone": false,
+   "id": "eventpass:6b23bb0cd8dcfcdd8a402252",
+   "image": "https://ticket-asset.eventpass.co/production/files/1797503811907-IMG_8248.webp",
+   "kind": "other",
+   "location": "WHA Rayong Stadium ระยอง",
+   "price": "ฟรี",
+   "price_from": false,
+   "reg_end": "",
+   "reg_start": "",
+   "sale": "open",
+   "source": "eventpass",
+   "spots_left": null,
+   "start_time": "18:00",
+   "title": "Matchday : RYFC VS SSKUTD",
+   "url": "https://ticket.eventpass.co/event-detail/RYFC-SSKUTD"
   },
   {
    "capacity": null,
@@ -2192,7 +2219,7 @@
    "url": "https://ticket.eventpass.co/event-detail/Phrae-Phuean-Kan"
   }
  ],
- "next_code": 84,
+ "next_code": 85,
  "posts": [
   {
    "category": "กิจกรรม",
@@ -2733,26 +2760,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-17T23:58:11.270529+07:00",
-   "count": 42,
+   "checked_at": "2026-12-18T14:17:21.869336+07:00",
+   "count": 43,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-17T23:58:11.270529+07:00",
+   "ok_at": "2026-12-18T14:17:21.869336+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-17T23:58:11.270529+07:00",
+   "checked_at": "2026-12-18T14:17:21.869336+07:00",
    "count": 25,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-17T23:58:11.270529+07:00",
+   "ok_at": "2026-12-18T14:17:21.869336+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
