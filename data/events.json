@@ -887,7 +887,7 @@
    "reg_start": "2026-12-08",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 0,
+   "spots_left": 1,
    "start_time": "17:00",
    "title": "INTEL X BANANA : NEON PLAYGROUND",
    "url": "https://iwelty.com/events/a27a979e-b5a8-41b3-943b-40efac7e660f"
@@ -991,7 +991,7 @@
    "reg_start": "2026-12-13",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 4,
+   "spots_left": 9,
    "start_time": "06:30",
    "title": "The Mall Lifestore: Move Club - CHRISTMAS CUP",
    "url": "https://iwelty.com/events/c7b89afc-5111-404c-9a56-1c4151dee2a1"
@@ -1017,7 +1017,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 8,
+   "spots_left": 6,
    "start_time": "12:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/836a9029-e98d-49f7-a0c6-0c9aa8039782"
@@ -1251,7 +1251,7 @@
    "reg_start": "2026-12-18",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 0,
+   "spots_left": 1,
    "start_time": "06:00",
    "title": "RUNNING HUNT - EAT SMART CHALLENGE",
    "url": "https://iwelty.com/events/a8e1e2fd-d9ae-4d60-9a3d-a1af0d784b0a"
@@ -1277,7 +1277,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 8,
+   "spots_left": 7,
    "start_time": "09:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0"
@@ -2222,6 +2222,22 @@
  "next_code": 85,
  "posts": [
   {
+   "category": "งานแสดงสินค้าและนิทรรศการ",
+   "id": "eventpass:CsoXrY",
+   "published": "2026-12-19 11:00",
+   "source": "eventpass",
+   "title": "สายช้อปห้ามพลาด! “CHRISTMAS VILLAGE” ขนทัพของขวัญ ของจับฉลาก และไอเทมน่ารักจัดเต็ม! | ตั้งแต่วันนี้ - 5 ม.ค. 70 ที่ ลานโปรโมชัน ชั้น 1 Central Pattaya",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%AA%E0%B8%B2%E0%B8%A2%E0%B8%8A%E0%B9%89%E0%B8%AD%E0%B8%9B%E0%B8%AB%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%9E%E0%B8%A5%E0%B8%B2%E0%B8%94%21-%E2%80%9Cchristmas-village%E2%80%9D-%E0%B8%82%E0%B8%99%E0%B8%97%E0%B8%B1%E0%B8%9E%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%82%E0%B8%A7%E0%B8%B1%E0%B8%8D-%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B1%E0%B8%9A%E0%B8%89%E0%B8%A5%E0%B8%B2%E0%B8%81-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%84%E0%B8%AD%E0%B9%80%E0%B8%97%E0%B8%A1%E0%B8%99%E0%B9%88%E0%B8%B2%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%95/CsoXrY"
+  },
+  {
+   "category": "กิจกรรม",
+   "id": "eventpass:RAn4fp",
+   "published": "2026-12-19 10:00",
+   "source": "eventpass",
+   "title": "ท้องฟ้าจำลองกรุงเทพเปิดโฉมใหม่! 22 ธ.ค. นี้ ชวนเที่ยวงาน BEYOND THE LEGACY เข้าฟรีตลอดงาน",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%97%E0%B9%89%E0%B8%AD%E0%B8%87%E0%B8%9F%E0%B9%89%E0%B8%B2%E0%B8%88%E0%B8%B3%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B9%82%E0%B8%89%E0%B8%A1%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88%21-22-%E0%B8%98.%E0%B8%84.-%E0%B8%99%E0%B8%B5%E0%B9%89-%E0%B8%8A%E0%B8%A7%E0%B8%99%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7%E0%B8%87%E0%B8%B2%E0%B8%99-beyond-the-legacy-%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%9F/RAn4fp"
+  },
+  {
    "category": "บันเทิง",
    "id": "eventpass:Xbnd8Z",
    "published": "2026-12-18 15:00",
@@ -2768,26 +2784,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-18T23:30:36.829884+07:00",
+   "checked_at": "2026-12-19T14:00:40.033475+07:00",
    "count": 43,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-18T23:30:36.829884+07:00",
+   "ok_at": "2026-12-19T14:00:40.033475+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-18T23:30:36.829884+07:00",
+   "checked_at": "2026-12-19T14:00:40.033475+07:00",
    "count": 25,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-18T23:30:36.829884+07:00",
+   "ok_at": "2026-12-19T14:00:40.033475+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
