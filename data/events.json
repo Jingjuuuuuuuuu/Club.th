@@ -887,7 +887,7 @@
    "reg_start": "2026-12-08",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 1,
+   "spots_left": 2,
    "start_time": "17:00",
    "title": "INTEL X BANANA : NEON PLAYGROUND",
    "url": "https://iwelty.com/events/a27a979e-b5a8-41b3-943b-40efac7e660f"
@@ -902,7 +902,7 @@
    "end_time": "22:00",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6af6d0667c9724a3ed3f2ca3",
    "image": "https://ticket-asset.eventpass.co/production/files/1794561121627-1794386767171-image.webp",
    "kind": "other",
@@ -928,7 +928,7 @@
    "end_time": "22:00",
    "first_seen": "2026-12-15T10:21:13.970399+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6b1f67d85f24c1e686e8b490",
    "image": "https://ticket-asset.eventpass.co/production/files/1797391153754-1797220378177-next-RESZ.webp",
    "kind": "other",
@@ -991,7 +991,7 @@
    "reg_start": "2026-12-13",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 9,
+   "spots_left": 14,
    "start_time": "06:30",
    "title": "The Mall Lifestore: Move Club - CHRISTMAS CUP",
    "url": "https://iwelty.com/events/c7b89afc-5111-404c-9a56-1c4151dee2a1"
@@ -1251,7 +1251,7 @@
    "reg_start": "2026-12-18",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 1,
+   "spots_left": 0,
    "start_time": "06:00",
    "title": "RUNNING HUNT - EAT SMART CHALLENGE",
    "url": "https://iwelty.com/events/a8e1e2fd-d9ae-4d60-9a3d-a1af0d784b0a"
@@ -1277,7 +1277,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 7,
+   "spots_left": 6,
    "start_time": "09:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0"
@@ -1355,7 +1355,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 2,
+   "spots_left": 1,
    "start_time": "13:00",
    "title": "CLASS - Tennis Intermediate",
    "url": "https://iwelty.com/events/615b5d78-9c08-46a3-934c-66b84d67f7e7"
@@ -2784,26 +2784,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-19T14:00:40.033475+07:00",
-   "count": 43,
+   "checked_at": "2026-12-19T22:37:43.361592+07:00",
+   "count": 41,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-19T14:00:40.033475+07:00",
+   "ok_at": "2026-12-19T22:37:43.361592+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-19T14:00:40.033475+07:00",
+   "checked_at": "2026-12-19T22:37:43.361592+07:00",
    "count": 25,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-19T14:00:40.033475+07:00",
+   "ok_at": "2026-12-19T22:37:43.361592+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
