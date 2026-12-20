@@ -1277,7 +1277,7 @@
    "reg_start": "2026-12-01",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 6,
+   "spots_left": 5,
    "start_time": "09:00",
    "title": "CLASS - Tennis Beginner",
    "url": "https://iwelty.com/events/2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0"
@@ -2792,26 +2792,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-20T14:08:03.326762+07:00",
+   "checked_at": "2026-12-20T22:53:17.119837+07:00",
    "count": 39,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-20T14:08:03.326762+07:00",
+   "ok_at": "2026-12-20T22:53:17.119837+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-20T14:08:03.326762+07:00",
+   "checked_at": "2026-12-20T22:53:17.119837+07:00",
    "count": 25,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-20T14:08:03.326762+07:00",
+   "ok_at": "2026-12-20T22:53:17.119837+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
