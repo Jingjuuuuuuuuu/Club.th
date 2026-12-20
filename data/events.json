@@ -850,7 +850,7 @@
    "end_time": "02:00",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6a50cfd1622de6f1f7da559a",
    "image": "https://eventpassinsight-bucket.s3.ap-southeast-1.amazonaws.com/production/files/1796298433582-1785824861469-EVP-650x850-B1.webp",
    "kind": "other",
@@ -991,7 +991,7 @@
    "reg_start": "2026-12-13",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 14,
+   "spots_left": 21,
    "start_time": "06:30",
    "title": "The Mall Lifestore: Move Club - CHRISTMAS CUP",
    "url": "https://iwelty.com/events/c7b89afc-5111-404c-9a56-1c4151dee2a1"
@@ -1058,7 +1058,7 @@
    "end_time": "22:00",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6ae45e5ee2451698fefbb6c4",
    "image": "https://eventpassinsight-bucket.s3.ap-southeast-1.amazonaws.com/production/files/1796298572373-1793696249475-S__55763034_0.webp",
    "kind": "other",
@@ -1401,7 +1401,7 @@
    "image": "https://ticket-asset.eventpass.co/production/files/1790923718808-118189.webp",
    "kind": "other",
    "location": "ณ แก้มลิง บ้านช่องโค อ.จักราช จ.นครราชสีมา",
-   "price": "฿250",
+   "price": "฿150",
    "price_from": true,
    "reg_end": "",
    "reg_start": "",
@@ -2222,6 +2222,14 @@
  "next_code": 85,
  "posts": [
   {
+   "category": "สุขภาพ",
+   "id": "eventpass:5phNE1",
+   "published": "2026-12-20 10:00",
+   "source": "eventpass",
+   "title": "“เดอะมอลล์ กรุ๊ป” และ “โรงพยาบาลเจริญกรุงประชารักษ์ สำนักการแพทย์ กรุงเทพมหานคร” จัดตรวจสุขภาพฟรี พร้อมฉีดวัคซีนไข้หวัดใหญ่ฟรี | 25 - 27 ธ.ค. 69 ที่ EMSPHERE",
+   "url": "https://www.eventpass.co/th/event/%E2%80%9C%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%B0%E0%B8%A1%E0%B8%AD%E0%B8%A5%E0%B8%A5%E0%B9%8C-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B9%8A%E0%B8%9B%E2%80%9D-%E0%B9%81%E0%B8%A5%E0%B8%B0-%E2%80%9C%E0%B9%82%E0%B8%A3%E0%B8%87%E0%B8%9E%E0%B8%A2%E0%B8%B2%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B9%80%E0%B8%88%E0%B8%A3%E0%B8%B4%E0%B8%8D%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%A3%E0%B8%B1%E0%B8%81%E0%B8%A9%E0%B9%8C-%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%9E%E0%B8%97%E0%B8%A2%E0%B9%8C-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3%E2%80%9D/5phNE1"
+  },
+  {
    "category": "งานแสดงสินค้าและนิทรรศการ",
    "id": "eventpass:CsoXrY",
    "published": "2026-12-19 11:00",
@@ -2784,26 +2792,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-19T22:37:43.361592+07:00",
-   "count": 41,
+   "checked_at": "2026-12-20T14:08:03.326762+07:00",
+   "count": 39,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-19T22:37:43.361592+07:00",
+   "ok_at": "2026-12-20T14:08:03.326762+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-19T22:37:43.361592+07:00",
+   "checked_at": "2026-12-20T14:08:03.326762+07:00",
    "count": 25,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-19T22:37:43.361592+07:00",
+   "ok_at": "2026-12-20T14:08:03.326762+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
