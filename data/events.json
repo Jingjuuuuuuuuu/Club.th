@@ -824,7 +824,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6a9539d0ec827620047a952e",
    "image": "https://eventpassinsight-bucket.s3.ap-southeast-1.amazonaws.com/production/files/1796298464819-1792573309610-S__11444272.webp",
    "kind": "other",
@@ -1251,7 +1251,7 @@
    "reg_start": "2026-12-18",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 0,
+   "spots_left": 1,
    "start_time": "06:00",
    "title": "RUNNING HUNT - EAT SMART CHALLENGE",
    "url": "https://iwelty.com/events/a8e1e2fd-d9ae-4d60-9a3d-a1af0d784b0a"
@@ -2222,6 +2222,14 @@
  "next_code": 85,
  "posts": [
   {
+   "category": "กิจกรรม",
+   "id": "eventpass:B6ijkt",
+   "published": "2026-12-21 14:00",
+   "source": "eventpass",
+   "title": "เก็บภาพความประทับใจ! “MAZDA JOYGROUND: FINE DINE WITH MY DOG” ดินเนอร์สุดเอ็กซ์คลูซีฟ เติมเต็มความสุขทั้งคนและน้องหมา",
+   "url": "https://www.eventpass.co/th/event/%E0%B9%80%E0%B8%81%E0%B9%87%E0%B8%9A%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%97%E0%B8%B1%E0%B8%9A%E0%B9%83%E0%B8%88%21-%E2%80%9Cmazda-joyground%3A-fine-dine-with-my-dog%E2%80%9D-%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%99%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B9%80%E0%B8%AD%E0%B9%87%E0%B8%81%E0%B8%8B%E0%B9%8C%E0%B8%84/B6ijkt"
+  },
+  {
    "category": "สุขภาพ",
    "id": "eventpass:5phNE1",
    "published": "2026-12-20 10:00",
@@ -2792,26 +2800,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-20T22:53:17.119837+07:00",
-   "count": 39,
+   "checked_at": "2026-12-21T14:56:39.335911+07:00",
+   "count": 38,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-20T22:53:17.119837+07:00",
+   "ok_at": "2026-12-21T14:56:39.335911+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-20T22:53:17.119837+07:00",
+   "checked_at": "2026-12-21T14:56:39.335911+07:00",
    "count": 25,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-20T22:53:17.119837+07:00",
+   "ok_at": "2026-12-21T14:56:39.335911+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
