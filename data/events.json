@@ -1111,7 +1111,7 @@
    "end_time": "22:00",
    "first_seen": "2026-12-18T14:17:21.869336+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6b23bb0cd8dcfcdd8a402252",
    "image": "https://ticket-asset.eventpass.co/production/files/1797503811907-IMG_8248.webp",
    "kind": "other",
@@ -1252,7 +1252,7 @@
    "reg_start": "2026-12-18",
    "sale": "",
    "source": "iwelty",
-   "spots_left": 1,
+   "spots_left": 2,
    "start_time": "06:00",
    "title": "RUNNING HUNT - EAT SMART CHALLENGE",
    "url": "https://iwelty.com/events/a8e1e2fd-d9ae-4d60-9a3d-a1af0d784b0a"
@@ -2249,6 +2249,14 @@
  "next_code": 86,
  "posts": [
   {
+   "category": "ไนท์ไลฟ์",
+   "id": "eventpass:zoKIGE",
+   "published": "2026-12-22 16:40",
+   "source": "eventpass",
+   "title": "เคานต์ดาวน์นี้เจอกันที่เขาใหญ่! Rancho Winter Craft 2026",
+   "url": "https://www.eventpass.co/th/event/%E0%B9%80%E0%B8%84%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B9%8C%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%80%E0%B8%88%E0%B8%AD%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88%21-rancho-winter-craft-2026/zoKIGE"
+  },
+  {
    "category": "กิจกรรม",
    "id": "eventpass:B6ijkt",
    "published": "2026-12-21 14:00",
@@ -2827,26 +2835,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-22T14:59:56.355580+07:00",
-   "count": 39,
+   "checked_at": "2026-12-23T00:43:36.853223+07:00",
+   "count": 38,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-22T14:59:56.355580+07:00",
+   "ok_at": "2026-12-23T00:43:36.853223+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-22T14:59:56.355580+07:00",
+   "checked_at": "2026-12-23T00:43:36.853223+07:00",
    "count": 25,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-22T14:59:56.355580+07:00",
+   "ok_at": "2026-12-23T00:43:36.853223+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
