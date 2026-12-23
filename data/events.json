@@ -62,6 +62,7 @@
   "eventpass:6b28ca35c3701cab1aa57b9d": 86,
   "eventpass:6b28eac1bb14f60d3a2273d8": 85,
   "eventpass:6b291036bb14f60d3a23316c": 87,
+  "iwelty:0e69bb96-2662-43ee-91f9-aa5a61fcaf19": 88,
   "iwelty:0ed6de11-958c-4dbb-9d5f-893e5ec2a8fc": 5,
   "iwelty:2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0": 18,
   "iwelty:31e8ed31-be1c-4a30-be0b-d2a7d899b2bb": 73,
@@ -89,32 +90,6 @@
   "iwelty:fbaa0098-4476-4343-9a04-bbe25e40237a": 12
  },
  "events": [
-  {
-   "capacity": 60,
-   "category": "THE RUNNING HUNT",
-   "code": 3,
-   "date": "2026-11-08",
-   "description": "A social run with cultural landmark missions across vibrant neighborhoods alongside new friends, ending with a flower workshop",
-   "end_date": "",
-   "end_time": "09:00",
-   "first_seen": "2026-12-03T20:00:54.545351+07:00",
-   "going": [],
-   "gone": false,
-   "id": "iwelty:d5729db8-ea8a-42f6-8179-51a3430696d6",
-   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/d5729db8-ea8a-42f6-8179-51a3430696d6/cover-1793696508920-07tr56.jpg",
-   "kind": "run",
-   "location": "Lub D Bangkok Chinatown",
-   "price": "ฟรี",
-   "price_from": false,
-   "reg_end": "2026-11-07",
-   "reg_start": "2026-11-03",
-   "sale": "",
-   "source": "iwelty",
-   "spots_left": 3,
-   "start_time": "06:00",
-   "title": "CULTURE HUNT - BANGKOK BINGO",
-   "url": "https://iwelty.com/events/d5729db8-ea8a-42f6-8179-51a3430696d6"
-  },
   {
    "capacity": 90,
    "category": "PARTNER",
@@ -1728,6 +1703,32 @@
    "url": "https://ticket.eventpass.co/event-detail/LEGEND-ALIVE"
   },
   {
+   "capacity": 50,
+   "category": "PLAYGROUND",
+   "code": 88,
+   "date": "2027-01-16",
+   "description": "Your next favorite sport starts here! Get into the game with Padel 101 Coaching and find your rhythm through Open Play . New skills, new friends, and good energy on court!",
+   "end_date": "",
+   "end_time": "11:00",
+   "first_seen": "2026-12-24T00:38:00.139319+07:00",
+   "going": [],
+   "gone": false,
+   "id": "iwelty:0e69bb96-2662-43ee-91f9-aa5a61fcaf19",
+   "image": "https://vfcapfxsvyuuudpiddpn.supabase.co/storage/v1/object/public/event-images/0e69bb96-2662-43ee-91f9-aa5a61fcaf19/cover-1798020545389-2vccs4.jpg",
+   "kind": "wellness",
+   "location": "Bel Club 22",
+   "price": "ฟรี",
+   "price_from": false,
+   "reg_end": "2027-01-16",
+   "reg_start": "2027-01-10",
+   "sale": "",
+   "source": "iwelty",
+   "spots_left": 50,
+   "start_time": "07:00",
+   "title": "PLAYGROUND - PADEL SOCIETY",
+   "url": "https://iwelty.com/events/0e69bb96-2662-43ee-91f9-aa5a61fcaf19"
+  },
+  {
    "capacity": null,
    "category": "",
    "code": 51,
@@ -2300,8 +2301,16 @@
    "url": "https://ticket.eventpass.co/event-detail/Phrae-Phuean-Kan"
   }
  ],
- "next_code": 88,
+ "next_code": 89,
  "posts": [
+  {
+   "category": "แฟชั่น",
+   "id": "eventpass:YiB0L6",
+   "published": "2026-12-23 15:20",
+   "source": "eventpass",
+   "title": "Attention สายแฟ ใครอยากอัปเดตลุคส่งท้ายปีแบบเริ่ด ๆ ห้ามพลาดงานนี้เด็ดขาด!",
+   "url": "https://www.eventpass.co/th/event/attention-%E0%B8%AA%E0%B8%B2%E0%B8%A2%E0%B9%81%E0%B8%9F-%E0%B9%83%E0%B8%84%E0%B8%A3%E0%B8%AD%E0%B8%A2%E0%B8%B2%E0%B8%81%E0%B8%AD%E0%B8%B1%E0%B8%9B%E0%B9%80%E0%B8%94%E0%B8%95%E0%B8%A5%E0%B8%B8%E0%B8%84%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%9B%E0%B8%B5%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B9%80%E0%B8%A3%E0%B8%B4%E0%B9%88%E0%B8%94-%E0%B9%86-%E0%B8%AB%E0%B9%89%E0%B8%B2%E0%B8%A1%E0%B8%9E%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B5%E0%B9%89%E0%B9%80%E0%B8%94%E0%B9%87%E0%B8%94%E0%B8%82%E0%B8%B2%E0%B8%94%21/YiB0L6"
+  },
   {
    "category": "ไนท์ไลฟ์",
    "id": "eventpass:zoKIGE",
@@ -2889,26 +2898,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-23T14:54:07.729714+07:00",
+   "checked_at": "2026-12-24T00:38:00.139319+07:00",
    "count": 40,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-23T14:54:07.729714+07:00",
+   "ok_at": "2026-12-24T00:38:00.139319+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-23T14:54:07.729714+07:00",
-   "count": 25,
+   "checked_at": "2026-12-24T00:38:00.139319+07:00",
+   "count": 26,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-23T14:54:07.729714+07:00",
+   "ok_at": "2026-12-24T00:38:00.139319+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
