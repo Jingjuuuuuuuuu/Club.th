@@ -1271,7 +1271,7 @@
    "end_time": "22:00",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": true,
+   "gone": false,
    "id": "eventpass:6a8d6e794adb718fc962cd65",
    "image": "https://ticket-asset.eventpass.co/production/files/1787892949688-1787892930414.webp",
    "kind": "other",
@@ -2332,6 +2332,14 @@
  "posts": [
   {
    "category": "บันเทิง",
+   "id": "eventpass:jHR58Q",
+   "published": "2026-12-26 08:40",
+   "source": "eventpass",
+   "title": "“ICONSIAM” ส่งตรงถ่ายทอดสดทุกไฮไลต์ให้ชมพร้อมกันทั่วโลก จัดเต็มความอลังการส่งท้ายปีเก่า ต้อนรับปีใหม่ 31 ธ.ค. 69 นี้",
+   "url": "https://www.eventpass.co/th/event/%E2%80%9Ciconsiam%E2%80%9D-%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%95%E0%B8%A3%E0%B8%87%E0%B8%96%E0%B9%88%E0%B8%B2%E0%B8%A2%E0%B8%97%E0%B8%AD%E0%B8%94%E0%B8%AA%E0%B8%94%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B9%84%E0%B8%AE%E0%B9%84%E0%B8%A5%E0%B8%95%E0%B9%8C%E0%B9%83%E0%B8%AB%E0%B9%89%E0%B8%8A%E0%B8%A1%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B1%E0%B9%88%E0%B8%A7%E0%B9%82%E0%B8%A5%E0%B8%81-%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B8%AD%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%97%E0%B9%89%E0%B8%B2/jHR58Q"
+  },
+  {
+   "category": "บันเทิง",
    "id": "eventpass:DXG5zT",
    "published": "2026-12-25 22:00",
    "source": "eventpass",
@@ -2981,26 +2989,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-26T00:24:55.352301+07:00",
-   "count": 36,
+   "checked_at": "2026-12-26T14:50:35.306688+07:00",
+   "count": 37,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-26T00:24:55.352301+07:00",
+   "ok_at": "2026-12-26T14:50:35.306688+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-26T00:24:55.352301+07:00",
+   "checked_at": "2026-12-26T14:50:35.306688+07:00",
    "count": 26,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-26T00:24:55.352301+07:00",
+   "ok_at": "2026-12-26T14:50:35.306688+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
