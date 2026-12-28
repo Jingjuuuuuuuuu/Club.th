@@ -1505,7 +1505,7 @@
    "end_time": "21:30",
    "first_seen": "2026-12-12T18:51:28.755856+07:00",
    "going": [],
-   "gone": true,
+   "gone": false,
    "id": "eventpass:6b1b9fc10b506c6fc4db9ec9",
    "image": "https://ticket-asset.eventpass.co/production/files/1796972434834-FirstPageBanner650x850.webp",
    "kind": "other",
@@ -1767,7 +1767,7 @@
    "going": [],
    "gone": false,
    "id": "eventpass:6a5ef56ef36d35fc70343ebf",
-   "image": "https://eventpassinsight-bucket.s3.ap-southeast-1.amazonaws.com/production/files/1796298449466-1796268886309-S__128458801.webp",
+   "image": "https://ticket-asset.eventpass.co/production/files/1798432821099-IMG_8560.webp",
    "kind": "other",
    "location": "สนาม mac หมวกเหล็ก สระบุรี",
    "price": "฿650",
@@ -2330,6 +2330,14 @@
  ],
  "next_code": 90,
  "posts": [
+  {
+   "category": "กิจกรรม",
+   "id": "eventpass:AzFVrl",
+   "published": "2026-12-28 13:40",
+   "source": "eventpass",
+   "title": "“THE MALL LIFESTORE” จัดเต็มเทศกาลปีใหม่ ยกทัพศิลปินดังพร้อมกิจกรรมสุดพิเศษ 4 สาขา! ตั้งแต่ 1 - 3 ม.ค. 70 สาขาบางกะปิ, บางแค, งามวงศ์วาน และท่าพระ",
+   "url": "https://www.eventpass.co/th/event/%E2%80%9Cthe-mall-lifestore%E2%80%9D-%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B8%81%E0%B8%B2%E0%B8%A5%E0%B8%9B%E0%B8%B5%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88-%E0%B8%A2%E0%B8%81%E0%B8%97%E0%B8%B1%E0%B8%9E%E0%B8%A8%E0%B8%B4%E0%B8%A5%E0%B8%9B%E0%B8%B4%E0%B8%99%E0%B8%94%E0%B8%B1%E0%B8%87%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%9E%E0%B8%B4%E0%B9%80%E0%B8%A8%E0%B8%A9-4-%E0%B8%AA%E0%B8%B2/AzFVrl"
+  },
   {
    "category": "บันเทิง",
    "id": "eventpass:jHR58Q",
@@ -2989,26 +2997,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-28T00:08:30.001367+07:00",
-   "count": 30,
+   "checked_at": "2026-12-28T15:53:06.565803+07:00",
+   "count": 31,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-28T00:08:30.001367+07:00",
+   "ok_at": "2026-12-28T15:53:06.565803+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-28T00:08:30.001367+07:00",
+   "checked_at": "2026-12-28T15:53:06.565803+07:00",
    "count": 26,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-28T00:08:30.001367+07:00",
+   "ok_at": "2026-12-28T15:53:06.565803+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
