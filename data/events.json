@@ -2332,6 +2332,22 @@
  "posts": [
   {
    "category": "กิจกรรม",
+   "id": "eventpass:Wut9ZO",
+   "published": "2026-12-29 18:00",
+   "source": "eventpass",
+   "title": "APPORO WINTER GARDEN เคานต์ดาวน์ 2027 ชมพลุเจ้าพระยา พร้อมดินเนอร์สุดพรีเมียมที่ ICONSIAM",
+   "url": "https://www.eventpass.co/th/event/apporo-winter-garden-%E0%B9%80%E0%B8%84%E0%B8%B2%E0%B8%99%E0%B8%95%E0%B9%8C%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C-2027-%E0%B8%8A%E0%B8%A1%E0%B8%9E%E0%B8%A5%E0%B8%B8%E0%B9%80%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B2-%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B9%80%E0%B8%99%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%AA%E0%B8%B8%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B5%E0%B9%80%E0%B8%A1%E0%B8%B5%E0%B8%A2%E0%B8%A1%E0%B8%97%E0%B8%B5%E0%B9%88/Wut9ZO"
+  },
+  {
+   "category": "คอนเสิร์ต",
+   "id": "eventpass:Ud01Xb",
+   "published": "2026-12-29 16:00",
+   "source": "eventpass",
+   "title": "จัดเต็มส่งท้ายปีที่ลานนมสามย่านมิตรทาวน์แบบจึ้ง ๆ 5 คืนติด! ไม่มาคือพลาดมาก!",
+   "url": "https://www.eventpass.co/th/event/%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%97%E0%B9%89%E0%B8%B2%E0%B8%A2%E0%B8%9B%E0%B8%B5%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A5%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%A1%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B8%A2%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%A1%E0%B8%B4%E0%B8%95%E0%B8%A3%E0%B8%97%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B9%81%E0%B8%9A%E0%B8%9A%E0%B8%88%E0%B8%B6%E0%B9%89%E0%B8%87-%E0%B9%86-5-%E0%B8%84%E0%B8%B7%E0%B8%99%E0%B8%95%E0%B8%B4%E0%B8%94%21-%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B2%E0%B8%84%E0%B8%B7%E0%B8%AD%E0%B8%9E%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%A1%E0%B8%B2%E0%B8%81%21/Ud01Xb"
+  },
+  {
+   "category": "กิจกรรม",
    "id": "eventpass:AzFVrl",
    "published": "2026-12-28 13:40",
    "source": "eventpass",
@@ -2997,26 +3013,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-29T15:51:47.017898+07:00",
+   "checked_at": "2026-12-29T18:12:21.562369+07:00",
    "count": 29,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-29T15:51:47.017898+07:00",
+   "ok_at": "2026-12-29T18:12:21.562369+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-29T15:51:47.017898+07:00",
+   "checked_at": "2026-12-29T18:12:21.562369+07:00",
    "count": 26,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-29T15:51:47.017898+07:00",
+   "ok_at": "2026-12-29T18:12:21.562369+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
