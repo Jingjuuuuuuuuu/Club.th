@@ -39,29 +39,29 @@ window.ClubRegistry = {
       "id": "club-54e007c78511",
       "name": "Iwelty Wellness Club",
       "file": "club-54e007c78511.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://iwelty.com/apple-touch-icon.png"
     },
     {
       "id": "club-8dab420f6319",
       "name": "Longevity BKK",
       "file": "club-8dab420f6319.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://www.longevitybkk.com/apple-icon.png?apple-icon.0~7kno25irn9t.png"
     },
     {
       "id": "club-22aa4cd41b4e",
       "name": "ORI Club",
       "file": "club-22aa4cd41b4e.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://www.oristaytrue.com/cdn/shop/files/ORI_ICON2_200x200_6ee954f3-b6d0-4af9-8aa0-a473be979f53.png?v=1756381513"
     },
     {
       "id": "club-ac38c7236457",
       "name": "SeeU Wellness Club",
       "file": "club-ac38c7236457.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://seeuapp.io/logo_app.webp"
     },
     {
       "id": "club-8a117eb503bc",
@@ -368,8 +368,8 @@ window.ClubRegistry = {
       "id": "club-9183bbda6803",
       "name": "FORMALAB by Bebe",
       "file": "club-9183bbda6803.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://www.formalabbangkok.com/wp-content/uploads/2025/02/cropped-FormaLab-icon-192x192.png"
     },
     {
       "id": "club-df7f44f4504b",
@@ -452,8 +452,8 @@ window.ClubRegistry = {
       "id": "club-1f1fe48b8b68",
       "name": "House of OM Bangkok",
       "file": "club-1f1fe48b8b68.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://houseofom.com/wp-content/webp-express/webp-images/uploads/2026/06/cropped-3232-192x192.png.webp"
     },
     {
       "id": "club-da180e47bb2f",
@@ -480,8 +480,8 @@ window.ClubRegistry = {
       "id": "club-a629479f30f7",
       "name": "Soul Healing House",
       "file": "club-a629479f30f7.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://soulhealinghouse.com/brand/shh-logo-512.png"
     },
     {
       "id": "club-b9bbb58a023d",
@@ -494,15 +494,15 @@ window.ClubRegistry = {
       "id": "club-90c4d2372a68",
       "name": "Suan Mokkh Bangkok",
       "file": "club-90c4d2372a68.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://egrveufiudh.exactdn.com/wp-content/uploads/2024/08/LOGO-BIA.jpg?strip=all&resize=192%2C192"
     },
     {
       "id": "club-eb4bb47951da",
       "name": "The Green Room Bangkok",
       "file": "club-eb4bb47951da.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://thegreenroomyoga.com/wp-content/uploads/2024/08/TGRY-design-1.1.png"
     },
     {
       "id": "club-03209e5fda36",
@@ -515,29 +515,29 @@ window.ClubRegistry = {
       "id": "club-3d7a2d28d60b",
       "name": "Wilder Training Club",
       "file": "club-3d7a2d28d60b.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://www.wilder.co/cdn/shop/files/logotype.png?v=1753099323&width=500"
     },
     {
       "id": "club-a2348ab66ea6",
       "name": "Breath Inspired",
       "file": "club-a2348ab66ea6.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://www.breathinspired.com/wp-content/uploads/2021/07/cropped-breath-inspired-favicon-192x192.png"
     },
     {
       "id": "club-229eae3843f0",
       "name": "Decode Wellness",
       "file": "club-229eae3843f0.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://decodewellness.asia/wp-content/uploads/2025/12/favicon.png"
     },
     {
       "id": "club-47ee4f47e56e",
       "name": "DIP Onsen",
       "file": "club-47ee4f47e56e.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://www.diponsen.com/brand/favicon.svg"
     },
     {
       "id": "club-62b177cd762b",
@@ -550,8 +550,8 @@ window.ClubRegistry = {
       "id": "club-48dd6c4ae909",
       "name": "Soak Social Wellness",
       "file": "club-48dd6c4ae909.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://www.soakthailand.com/icon.png?icon.1f5s76692u4kd.png"
     },
     {
       "id": "club-dcaa271f40a1",
@@ -564,8 +564,8 @@ window.ClubRegistry = {
       "id": "club-21db56e7086e",
       "name": "The Ice Bath Club",
       "file": "club-21db56e7086e.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://www.theicebathclubs.com/icon.png?e416bb4bdd5e326d"
     },
     {
       "id": "club-7ab996463706",
@@ -648,8 +648,8 @@ window.ClubRegistry = {
       "id": "club-5d5572b98e78",
       "name": "Bel Club 22",
       "file": "club-5d5572b98e78.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://belclub22.com/images/logo.jpg"
     },
     {
       "id": "club-36c70572d8c0",
@@ -725,15 +725,15 @@ window.ClubRegistry = {
       "id": "club-270d49f1bd04",
       "name": "ACT Acrobatics",
       "file": "club-270d49f1bd04.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://actacrobatics.com/wp-content/uploads/2024/10/cropped-logowhite-192x192.png"
     },
     {
       "id": "club-d3a6953a0cef",
       "name": "Bangkok Bachata Gang",
       "file": "club-d3a6953a0cef.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://bangkokbachata.com/images/navLogo.png"
     },
     {
       "id": "club-8b7038cdd2f6",
@@ -753,8 +753,8 @@ window.ClubRegistry = {
       "id": "club-25747e36697f",
       "name": "Flow Movement Studio",
       "file": "club-25747e36697f.webp",
-      "approved": false,
-      "source": ""
+      "approved": true,
+      "source": "https://flowmovement.co.th/img/logo.jpg"
     },
     {
       "id": "club-a6b37d3428e7",
