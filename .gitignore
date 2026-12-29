@@ -1,0 +1,4 @@
+_site/
+.source-failed
+__pycache__/
+site/data.json
