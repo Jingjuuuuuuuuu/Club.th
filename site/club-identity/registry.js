@@ -904,5 +904,167 @@ window.ClubRegistry = {
       "source": ""
     }
   ],
-  "links": []
+  "links": [
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:912adf87-92db-4c83-90f6-74f5ada8af58",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/912adf87-92db-4c83-90f6-74f5ada8af58",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:0ed6de11-958c-4dbb-9d5f-893e5ec2a8fc",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/0ed6de11-958c-4dbb-9d5f-893e5ec2a8fc",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:b9b6c4cd-c12c-4b1f-b53b-6e8c89c71136",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/b9b6c4cd-c12c-4b1f-b53b-6e8c89c71136",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:a5e2bc44-d793-4eaf-88f6-7681bd7932cd",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/a5e2bc44-d793-4eaf-88f6-7681bd7932cd",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:f57c7343-1f58-4695-8db0-394bb3b9db7f",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/f57c7343-1f58-4695-8db0-394bb3b9db7f",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:7900a6bf-9373-40f6-90e8-cfdd194da946",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/7900a6bf-9373-40f6-90e8-cfdd194da946",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:ae6017b3-c6e7-44ce-8343-601346e853b3",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/ae6017b3-c6e7-44ce-8343-601346e853b3",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:4b8fa4fb-0a17-411c-829e-f11c9941afae",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/4b8fa4fb-0a17-411c-829e-f11c9941afae",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:fbaa0098-4476-4343-9a04-bbe25e40237a",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/fbaa0098-4476-4343-9a04-bbe25e40237a",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:d95110b3-a1f0-4589-944b-c8181b5fd1a2",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/d95110b3-a1f0-4589-944b-c8181b5fd1a2",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:c2e88e9b-dc52-4d5b-b7e5-7586dd3702e8",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/c2e88e9b-dc52-4d5b-b7e5-7586dd3702e8",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:7cd6b632-507d-4757-8108-cb3057ef50ce",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/7cd6b632-507d-4757-8108-cb3057ef50ce",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:41384064-71ad-43d2-ad23-f5f9b3b634ec",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/41384064-71ad-43d2-ad23-f5f9b3b634ec",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:a2929f3a-1d04-4965-af05-e3390f6da8f3",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/a2929f3a-1d04-4965-af05-e3390f6da8f3",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:a27a979e-b5a8-41b3-943b-40efac7e660f",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/a27a979e-b5a8-41b3-943b-40efac7e660f",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/e64ffb1b-9a24-4a0b-bdec-0ed5b3d4b3cb",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:c7b89afc-5111-404c-9a56-1c4151dee2a1",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/c7b89afc-5111-404c-9a56-1c4151dee2a1",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:836a9029-e98d-49f7-a0c6-0c9aa8039782",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/836a9029-e98d-49f7-a0c6-0c9aa8039782",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:31e8ed31-be1c-4a30-be0b-d2a7d899b2bb",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/31e8ed31-be1c-4a30-be0b-d2a7d899b2bb",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:a8e1e2fd-d9ae-4d60-9a3d-a1af0d784b0a",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/a8e1e2fd-d9ae-4d60-9a3d-a1af0d784b0a",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/2731e7a6-6fb6-46ac-90dc-7dbe79af2ac0",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:615b5d78-9c08-46a3-934c-66b84d67f7e7",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/615b5d78-9c08-46a3-934c-66b84d67f7e7",
+      "verified": true
+    },
+    {
+      "clubId": "club-54e007c78511",
+      "eventId": "iwelty:0e69bb96-2662-43ee-91f9-aa5a61fcaf19",
+      "role": "organizer",
+      "evidence": "https://iwelty.com/events/0e69bb96-2662-43ee-91f9-aa5a61fcaf19",
+      "verified": true
+    }
+  ]
 };
