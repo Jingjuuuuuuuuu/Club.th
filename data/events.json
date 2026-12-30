@@ -2305,6 +2305,14 @@
  "next_code": 90,
  "posts": [
   {
+   "category": "ความรู้และการศึกษา",
+   "id": "eventpass:mkM3Ox",
+   "published": "2026-12-30 11:00",
+   "source": "eventpass",
+   "title": "China Fair 2027 by TCSA: Gateway to China มหกรรมงานเรียนต่อจีน ร่วมสนุกกิจกรรมมีสิทธิ์รับของรางวัลเพียบ",
+   "url": "https://www.eventpass.co/th/event/china-fair-2027-by-tcsa%3A-gateway-to-china-%E0%B8%A1%E0%B8%AB%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%88%E0%B8%B5%E0%B8%99-%E0%B8%A3%E0%B9%88%E0%B8%A7%E0%B8%A1%E0%B8%AA%E0%B8%99%E0%B8%B8%E0%B8%81%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%A1%E0%B8%B5/mkM3Ox"
+  },
+  {
    "category": "กิจกรรม",
    "id": "eventpass:Wut9ZO",
    "published": "2026-12-29 18:00",
@@ -2987,26 +2995,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2026-12-30T01:19:59.716090+07:00",
+   "checked_at": "2026-12-30T15:42:39.602725+07:00",
    "count": 28,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-30T01:19:59.716090+07:00",
+   "ok_at": "2026-12-30T15:42:39.602725+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2026-12-30T01:19:59.716090+07:00",
+   "checked_at": "2026-12-30T15:42:39.602725+07:00",
    "count": 26,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2026-12-30T01:19:59.716090+07:00",
+   "ok_at": "2026-12-30T15:42:39.602725+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
