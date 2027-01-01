@@ -2156,7 +2156,7 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": false,
+   "gone": true,
    "id": "eventpass:6afaca6d7c9724a3ed792588",
    "image": "https://eventpassinsight-bucket.s3.ap-southeast-1.amazonaws.com/production/files/1796298621012-1794820608424-1772634.webp",
    "kind": "other",
@@ -2996,26 +2996,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2027-01-01T15:56:26.179416+07:00",
-   "count": 22,
+   "checked_at": "2027-01-02T01:35:08.400050+07:00",
+   "count": 21,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2027-01-01T15:56:26.179416+07:00",
+   "ok_at": "2027-01-02T01:35:08.400050+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2027-01-01T15:56:26.179416+07:00",
+   "checked_at": "2027-01-02T01:35:08.400050+07:00",
    "count": 26,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2027-01-01T15:56:26.179416+07:00",
+   "ok_at": "2027-01-02T01:35:08.400050+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
