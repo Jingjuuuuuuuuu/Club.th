@@ -2260,9 +2260,9 @@
    "end_time": "",
    "first_seen": "2026-12-03T21:04:47.989828+07:00",
    "going": [],
-   "gone": true,
+   "gone": false,
    "id": "eventpass:6b06944f158686c18a6044ac",
-   "image": "https://ticket-asset.eventpass.co/production/files/1795593061786-20261125-145030.webp",
+   "image": "https://ticket-asset.eventpass.co/production/files/1798872288888-IMG_1853.webp",
    "kind": "other",
    "location": "ภูย่างเสือ อ.มวกเหล็ก จ.สระบุรี",
    "price": "฿349",
@@ -2996,26 +2996,26 @@
  ],
  "sources": {
   "eventpass": {
-   "checked_at": "2027-01-02T01:35:08.400050+07:00",
-   "count": 21,
+   "checked_at": "2027-01-02T15:33:51.908849+07:00",
+   "count": 22,
    "error": "",
    "key": "eventpass",
    "name": "Eventpass",
    "notes": [],
    "ok": true,
-   "ok_at": "2027-01-02T01:35:08.400050+07:00",
+   "ok_at": "2027-01-02T15:33:51.908849+07:00",
    "posts": 40,
    "url": "https://www.eventpass.co"
   },
   "iwelty": {
-   "checked_at": "2027-01-02T01:35:08.400050+07:00",
+   "checked_at": "2027-01-02T15:33:51.908849+07:00",
    "count": 26,
    "error": "",
    "key": "iwelty",
    "name": "iwelty",
    "notes": [],
    "ok": true,
-   "ok_at": "2027-01-02T01:35:08.400050+07:00",
+   "ok_at": "2027-01-02T15:33:51.908849+07:00",
    "posts": 0,
    "url": "https://iwelty.com"
   }
